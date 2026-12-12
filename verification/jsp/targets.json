@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "project": {
+    "root": "/project",
+    "repository": "local:erdos-819",
+    "commit": "6f96d3046bfd1a40bde9b8958a702502212a2aa1",
+    "toolchain": "leanprover/lean4:v4.19.0"
+  },
+  "problems": [
+    {
+      "id": "JSP-000675",
+      "source": "https://www.erdosproblems.com/819",
+      "requirements": [
+        {
+          "id": "R1",
+          "description": "All natural N tending to infinity, without a subsequence restriction.",
+          "targets": [
+            "main",
+            "intended"
+          ],
+          "coverage": "full",
+          "evidence": "See report.md, correspondence row R1, STATEMENT.md, Check.lean, and the independent counting predicate in TruncatedSums/AuditBridge.lean."
+        },
+        {
+          "id": "R2",
+          "description": "Exactly the integer square root many distinct elements of the closed interval from 1 to N.",
+          "targets": [
+            "main",
+            "intended"
+          ],
+          "coverage": "full",
+          "evidence": "See report.md, correspondence row R2, STATEMENT.md, Check.lean, and the independent counting predicate in TruncatedSums/AuditBridge.lean."
+        },
+        {
+          "id": "R3",
+          "description": "Distinct integer targets in the same interval with a and b from the selected set. Equal summands are permitted.",
+          "targets": [
+            "main",
+            "intended"
+          ],
+          "coverage": "full",
+          "evidence": "See report.md, correspondence row R3, STATEMENT.md, Check.lean, and the independent counting predicate in TruncatedSums/AuditBridge.lean."
+        },
+        {
+          "id": "R4",
+          "description": "The maximum over all such sets, attained.",
+          "targets": [
+            "main",
+            "intended",
+            "attainment"
+          ],
+          "coverage": "full",
+          "evidence": "See report.md, correspondence row R4, STATEMENT.md, Check.lean, and the independent counting predicate in TruncatedSums/AuditBridge.lean."
+        },
+        {
+          "id": "R5",
+          "description": "A sharp estimate with ratio one to the real-valued function N/2.",
+          "targets": [
+            "main",
+            "intended"
+          ],
+          "coverage": "full",
+          "evidence": "See report.md, correspondence row R5, STATEMENT.md, Check.lean, and the independent counting predicate in TruncatedSums/AuditBridge.lean."
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "main",
+      "role": "theorem",
+      "module": "TruncatedSums",
+      "declaration": "Truncated.erdos_819",
+      "source": "TruncatedSums.lean",
+      "problem": "JSP-000675"
+    },
+    {
+      "id": "attainment",
+      "role": "theorem",
+      "module": "Deficit",
+      "declaration": "Truncated.attained",
+      "source": "Deficit.lean",
+      "problem": "JSP-000675"
+    },
+    {
+      "id": "intended",
+      "role": "bridge",
+      "module": "TruncatedSums.AuditBridge",
+      "declaration": "Review819.intended",
+      "source": "TruncatedSums/AuditBridge.lean",
+      "problem": "JSP-000675"
+    }
+  ]
+}

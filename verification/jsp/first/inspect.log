@@ -1,0 +1,2 @@
+Verified dependency closure of 25633 declarations, including 48 in Truncated.
+Axioms [Classical.choice, Quot.sound, propext]. Finite input, decoding and thinning present. No external endpoint used.

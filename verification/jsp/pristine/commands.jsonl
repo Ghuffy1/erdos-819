@@ -1,0 +1,9 @@
+{"label": "head", "argv": ["git", "rev-parse", "HEAD"], "exit": 0, "cwd": "/pristine", "elapsed_sec": 0.0, "log_sha256": "2557d3ee80a539c588e6d837010f0f08a5a9db2fdc3f2d62480240e89320d4c9"}
+{"label": "before", "argv": ["git", "status", "--porcelain", "-uall"], "exit": 0, "cwd": "/pristine", "elapsed_sec": 0.01, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"label": "digests", "argv": ["sha256sum", "-c", "SHA256SUMS"], "exit": 0, "cwd": "/pristine", "elapsed_sec": 0.0, "log_sha256": "510b882a9a05ab939159ea8768d5072188e6fa0e4670a21f1f8ea74c4ad245d1"}
+{"label": "build", "argv": ["lake", "build"], "exit": 0, "cwd": "/pristine", "elapsed_sec": 108.17, "log_sha256": "a0cdcc41341c18cfb347f292426a906b3df41852b82b271a250cc14f38654353"}
+{"label": "module", "argv": ["lake", "build", "+TruncatedSums"], "exit": 0, "cwd": "/pristine", "elapsed_sec": 1.22, "log_sha256": "7ef4aa6c9eaa1fd26e5ebd78a692fb5e629909b7be5db4290a215c6d8ed2e82f"}
+{"label": "TruncatedSums", "argv": ["lake", "env", "lean", "-j1", "-s", "65536", "TruncatedSums.lean"], "exit": 0, "cwd": "/pristine", "elapsed_sec": 5.93, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"label": "Check", "argv": ["lake", "env", "lean", "-j1", "-s", "65536", "Check.lean"], "exit": 0, "cwd": "/pristine", "elapsed_sec": 6.28, "log_sha256": "80c84458322102dc5c4ef584bc1aca6c2aad14a13f7a8ea4ed81f722a084bdb7"}
+{"label": "Inspect", "argv": ["lake", "env", "lean", "-j1", "-s", "65536", "Inspect.lean"], "exit": 0, "cwd": "/pristine", "elapsed_sec": 5.23, "log_sha256": "4b3fab51fa278788be75003aa6dfed92f4d2f37bc1e77de69479a51da1334403"}
+{"label": "after", "argv": ["git", "status", "--porcelain", "-uall"], "exit": 0, "cwd": "/pristine", "elapsed_sec": 0.0, "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}

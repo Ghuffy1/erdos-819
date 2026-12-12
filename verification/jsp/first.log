@@ -1,0 +1,33 @@
+Run first mode full
+Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+uid 64052 base /project path /lean/bin:/usr/bin:/bin
+begin version
+version exit 0 duration 0.26
+begin git-hash
+git-hash exit 0 duration 0.06
+begin lake-version
+lake-version exit 0 duration 0.06
+begin git-status-start
+git-status-start exit 0 duration 0.01
+begin branch-check
+branch-check exit 0 duration 0.0
+begin digests
+digests exit 0 duration 0.0
+begin preflight
+preflight exit 0 duration 0.11
+begin prepare
+prepare exit 0 duration 0.11
+begin build
+build exit 0 duration 113.74
+begin env
+env exit 0 duration 0.37
+begin check
+check exit 0 duration 6.13
+begin inspect
+inspect exit 0 duration 4.63
+begin target-checks
+target-checks exit 0 duration 24.53
+begin git-diff
+git-diff exit 0 duration 0.0
+begin git-status-end
+git-status-end exit 0 duration 0.0

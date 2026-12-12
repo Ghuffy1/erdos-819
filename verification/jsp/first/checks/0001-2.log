@@ -1,0 +1,431 @@
+Truncated.attained : ∀ (N : Nat),
+  @Exists.{1} (Finset.{0} Nat) fun (A : Finset.{0} Nat) =>
+    And
+      (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+      (And (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+        (And (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+          (∀ (B : Finset.{0} Nat),
+            @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+              @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A))))
+theorem Truncated.attained : ∀ (N : Nat),
+  @Exists.{1} (Finset.{0} Nat) fun (A : Finset.{0} Nat) =>
+    And
+      (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+      (And (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+        (And (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+          (∀ (B : Finset.{0} Nat),
+            @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+              @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A)))) :=
+fun (N : Nat) =>
+  @letFun.{0, 0}
+    (@Finset.Nonempty.{0} (Finset.{0} Nat)
+      (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N)))
+    (fun
+        (h :
+          @Finset.Nonempty.{0} (Finset.{0} Nat)
+            (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+              (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+                N))) =>
+      @Exists.{1} (Finset.{0} Nat) fun (A : Finset.{0} Nat) =>
+        And
+          (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+              N))
+          (And (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+            (And (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+              (∀ (B : Finset.{0} Nat),
+                @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                    (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                      (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+                  @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                    @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A)))))
+    (@Iff.mpr
+      (@Finset.Nonempty.{0} (Finset.{0} Nat)
+        (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+          (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+            N)))
+      (@LE.le.{0} Nat instLENat (Nat.sqrt N)
+        (@Finset.card.{0} Nat
+          (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+            N)))
+      (@Finset.powersetCard_nonempty.{0} Nat (Nat.sqrt N)
+        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+      (@Eq.mpr.{0}
+        (@LE.le.{0} Nat instLENat (Nat.sqrt N)
+          (@Finset.card.{0} Nat
+            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+              N)))
+        (@LE.le.{0} Nat instLENat (Nat.sqrt N) N)
+        (@id.{0}
+          (@Eq.{1} Prop
+            (@LE.le.{0} Nat instLENat (Nat.sqrt N)
+              (@Finset.card.{0} Nat
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N)))
+            (@LE.le.{0} Nat instLENat (Nat.sqrt N) N))
+          (@congrArg.{1, 1} Nat Prop
+            (@Finset.card.{0} Nat
+              (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+                N))
+            N (@LE.le.{0} Nat instLENat (Nat.sqrt N))
+            (@Eq.trans.{1} Nat
+              (@Finset.card.{0} Nat
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+              (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+                (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+                (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+              N (Nat.card_Icc (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N)
+              (@add_tsub_cancel_right.{0} Nat Nat.instPartialOrder Nat.instAddCommSemigroup instSubNat
+                Nat.instOrderedSub
+                (@IsLeftCancelAdd.addLeftReflectLE_of_addLeftReflectLT.{0} Nat
+                  (@AddCommMagma.toAdd.{0} Nat (@AddCommSemigroup.toAddCommMagma.{0} Nat Nat.instAddCommSemigroup))
+                  (@IsCancelAdd.toIsLeftCancelAdd.{0} Nat
+                    (@AddCommMagma.toAdd.{0} Nat (@AddCommSemigroup.toAddCommMagma.{0} Nat Nat.instAddCommSemigroup))
+                    (@IsOrderedCancelAddMonoid.toIsCancelAdd.{0} Nat Nat.instAddCommMonoid Nat.instPartialOrder
+                      Nat.instIsOrderedCancelAddMonoid))
+                  Nat.instPartialOrder
+                  (@contravariant_lt_of_covariant_le.{0} Nat
+                    (fun (x1 x2 : Nat) =>
+                      @HAdd.hAdd.{0, 0, 0} Nat Nat Nat
+                        (@instHAdd.{0} Nat
+                          (@AddCommMagma.toAdd.{0} Nat
+                            (@AddCommSemigroup.toAddCommMagma.{0} Nat Nat.instAddCommSemigroup)))
+                        x1 x2)
+                    Nat.instLinearOrder
+                    (@IsOrderedAddMonoid.toAddLeftMono.{0} Nat Nat.instAddCommMonoid Nat.instPartialOrder
+                      Nat.instIsOrderedAddMonoid)))
+                N (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))))))
+        (Nat.sqrt_le_self N)))
+    fun
+      (h :
+        @Finset.Nonempty.{0} (Finset.{0} Nat)
+          (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+              N))) =>
+    @Exists.casesOn.{1} (Finset.{0} Nat)
+      (fun (i : Finset.{0} Nat) =>
+        And
+          (@Membership.mem.{0, 0} (Finset.{0} Nat) (Finset.{0} (Finset.{0} Nat))
+            (@Finset.instMembership.{0} (Finset.{0} Nat))
+            (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+              (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+                N))
+            i)
+          (@Eq.{1} Nat
+            (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+              (@Lattice.toSemilatticeSup.{0} Nat
+                (@DistribLattice.toLattice.{0} Nat (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+              Nat.instOrderBot
+              (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+              (Truncated.score N))
+            (Truncated.score N i)))
+      (fun
+          (x :
+            @Exists.{1} (Finset.{0} Nat) fun (i : Finset.{0} Nat) =>
+              And
+                (@Membership.mem.{0, 0} (Finset.{0} Nat) (Finset.{0} (Finset.{0} Nat))
+                  (@Finset.instMembership.{0} (Finset.{0} Nat))
+                  (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                    (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                      (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                  i)
+                (@Eq.{1} Nat
+                  (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+                    (@Lattice.toSemilatticeSup.{0} Nat
+                      (@DistribLattice.toLattice.{0} Nat
+                        (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+                    Nat.instOrderBot
+                    (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                      (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                    (Truncated.score N))
+                  (Truncated.score N i))) =>
+        @Exists.{1} (Finset.{0} Nat) fun (A : Finset.{0} Nat) =>
+          And
+            (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+              (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+                N))
+            (And (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+              (And (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+                (∀ (B : Finset.{0} Nat),
+                  @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                      (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+                    @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                      @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A)))))
+      (@Finset.exists_mem_eq_sup.{0, 0} Nat (Finset.{0} Nat) Nat.instLinearOrder Nat.instOrderBot
+        (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+          (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+        h (Truncated.score N))
+      fun (A : Finset.{0} Nat)
+        (h :
+          And
+            (@Membership.mem.{0, 0} (Finset.{0} Nat) (Finset.{0} (Finset.{0} Nat))
+              (@Finset.instMembership.{0} (Finset.{0} Nat))
+              (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+              A)
+            (@Eq.{1} Nat
+              (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+                (@Lattice.toSemilatticeSup.{0} Nat
+                  (@DistribLattice.toLattice.{0} Nat (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+                Nat.instOrderBot
+                (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                  (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                (Truncated.score N))
+              (Truncated.score N A))) =>
+      @And.casesOn.{0}
+        (@Membership.mem.{0, 0} (Finset.{0} Nat) (Finset.{0} (Finset.{0} Nat))
+          (@Finset.instMembership.{0} (Finset.{0} Nat))
+          (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+              N))
+          A)
+        (@Eq.{1} Nat
+          (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+            (@Lattice.toSemilatticeSup.{0} Nat
+              (@DistribLattice.toLattice.{0} Nat (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+            Nat.instOrderBot
+            (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+              (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+                N))
+            (Truncated.score N))
+          (Truncated.score N A))
+        (fun
+            (x :
+              And
+                (@Membership.mem.{0, 0} (Finset.{0} Nat) (Finset.{0} (Finset.{0} Nat))
+                  (@Finset.instMembership.{0} (Finset.{0} Nat))
+                  (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                    (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                      (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                  A)
+                (@Eq.{1} Nat
+                  (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+                    (@Lattice.toSemilatticeSup.{0} Nat
+                      (@DistribLattice.toLattice.{0} Nat
+                        (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+                    Nat.instOrderBot
+                    (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                      (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                        (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                    (Truncated.score N))
+                  (Truncated.score N A))) =>
+          @Exists.{1} (Finset.{0} Nat) fun (A : Finset.{0} Nat) =>
+            And
+              (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+              (And (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+                (And (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+                  (∀ (B : Finset.{0} Nat),
+                    @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                          (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+                      @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                        @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A)))))
+        h
+        fun
+          (ha :
+            @Membership.mem.{0, 0} (Finset.{0} Nat) (Finset.{0} (Finset.{0} Nat))
+              (@Finset.instMembership.{0} (Finset.{0} Nat))
+              (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+              A)
+          (e :
+            @Eq.{1} Nat
+              (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+                (@Lattice.toSemilatticeSup.{0} Nat
+                  (@DistribLattice.toLattice.{0} Nat (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+                Nat.instOrderBot
+                (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                  (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                (Truncated.score N))
+              (Truncated.score N A)) =>
+        @And.casesOn.{0}
+          (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+              N))
+          (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+          (fun
+              (x :
+                And
+                  (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+                    (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                      (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                  (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))) =>
+            @Exists.{1} (Finset.{0} Nat) fun (A : Finset.{0} Nat) =>
+              And
+                (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+                  (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                (And (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+                  (And (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+                    (∀ (B : Finset.{0} Nat),
+                      @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                          (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                            (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+                        @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                          @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A)))))
+          (@Iff.mp
+            (@Membership.mem.{0, 0} (Finset.{0} Nat) (Finset.{0} (Finset.{0} Nat))
+              (@Finset.instMembership.{0} (Finset.{0} Nat))
+              (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+              A)
+            (And
+              (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+              (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N)))
+            (@Finset.mem_powersetCard.{0} Nat (Nat.sqrt N) A
+              (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+                N))
+            ha)
+          fun
+            (s :
+              @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+            (c : @Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N)) =>
+          @Exists.intro.{1} (Finset.{0} Nat)
+            (fun (A : Finset.{0} Nat) =>
+              And
+                (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+                  (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                    (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                (And (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+                  (And (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+                    (∀ (B : Finset.{0} Nat),
+                      @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                          (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                            (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+                        @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                          @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A)))))
+            A
+            (@And.intro
+              (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) A
+                (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                  (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+              (And (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+                (And (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+                  (∀ (B : Finset.{0} Nat),
+                    @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                          (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+                      @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                        @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A))))
+              s
+              (@And.intro (@Eq.{1} Nat (@Finset.card.{0} Nat A) (Nat.sqrt N))
+                (And (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+                  (∀ (B : Finset.{0} Nat),
+                    @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                          (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+                      @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                        @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A)))
+                c
+                (@And.intro (@Eq.{1} Nat (Truncated.best N) (Truncated.score N A))
+                  (∀ (B : Finset.{0} Nat),
+                    @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                          (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N) →
+                      @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N) →
+                        @LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A))
+                  e
+                  fun (B : Finset.{0} Nat)
+                    (hb :
+                      @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                          (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                    (k : @Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N)) =>
+                  @Eq.mpr.{0} (@LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A))
+                    (@LE.le.{0} Nat instLENat (Truncated.score N B)
+                      (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+                        (@Lattice.toSemilatticeSup.{0} Nat
+                          (@DistribLattice.toLattice.{0} Nat
+                            (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+                        Nat.instOrderBot
+                        (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                          (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                            (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                        (Truncated.score N)))
+                    (@id.{0}
+                      (@Eq.{1} Prop (@LE.le.{0} Nat instLENat (Truncated.score N B) (Truncated.score N A))
+                        (@LE.le.{0} Nat instLENat (Truncated.score N B)
+                          (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+                            (@Lattice.toSemilatticeSup.{0} Nat
+                              (@DistribLattice.toLattice.{0} Nat
+                                (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+                            Nat.instOrderBot
+                            (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                              (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                                (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                            (Truncated.score N))))
+                      (@congrArg.{1, 1} Nat Prop (Truncated.score N A)
+                        (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+                          (@Lattice.toSemilatticeSup.{0} Nat
+                            (@DistribLattice.toLattice.{0} Nat
+                              (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+                          Nat.instOrderBot
+                          (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                              (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                          (Truncated.score N))
+                        (fun (_a : Nat) => @LE.le.{0} Nat instLENat (Truncated.score N B) _a)
+                        (@Eq.symm.{1} Nat
+                          (@Finset.sup.{0, 0} Nat (Finset.{0} Nat)
+                            (@Lattice.toSemilatticeSup.{0} Nat
+                              (@DistribLattice.toLattice.{0} Nat
+                                (@instDistribLatticeOfLinearOrder.{0} Nat Nat.instLinearOrder)))
+                            Nat.instOrderBot
+                            (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                              (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                                (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                            (Truncated.score N))
+                          (Truncated.score N A) e)))
+                    (@Finset.le_sup.{0, 0} Nat (Finset.{0} Nat) (@Lattice.toSemilatticeSup.{0} Nat Nat.instLattice)
+                      Nat.instOrderBot
+                      (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                        (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                          (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                      (Truncated.score N) B
+                      (@Iff.mpr
+                        (@Membership.mem.{0, 0} (Finset.{0} Nat) (Finset.{0} (Finset.{0} Nat))
+                          (@Finset.instMembership.{0} (Finset.{0} Nat))
+                          (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+                            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                              (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                          B)
+                        (And
+                          (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                              (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                          (@Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N)))
+                        (@Finset.mem_powersetCard.{0} Nat (Nat.sqrt N) B
+                          (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                            (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                        (@And.intro
+                          (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) B
+                            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder
+                              (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+                          (@Eq.{1} Nat (@Finset.card.{0} Nat B) (Nat.sqrt N)) hb k))))))
+'Truncated.attained' depends on axioms: [propext, Classical.choice, Quot.sound]

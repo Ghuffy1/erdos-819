@@ -1,0 +1,41 @@
+Truncated.erdos_819 : @Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup
+  (@Filter.atTop.{0} Nat Nat.instPreorder)
+  (fun (N : Nat) =>
+    @Nat.cast.{0} Real Real.instNatCast
+      (@Finset.sup.{0, 0} Nat (Finset.{0} Nat) (@Lattice.toSemilatticeSup.{0} Nat Nat.instLattice) Nat.instOrderBot
+        (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+          (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+        fun (A : Finset.{0} Nat) =>
+        @Finset.card.{0} Nat
+          (@Inter.inter.{0} (Finset.{0} Nat) (@Finset.instInter.{0} Nat instDecidableEqNat)
+            (@HAdd.hAdd.{0, 0, 0} (Finset.{0} Nat) (Finset.{0} Nat) (Finset.{0} Nat)
+              (@instHAdd.{0} (Finset.{0} Nat) (@Finset.add.{0} Nat instDecidableEqNat instAddNat)) A A)
+            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+              N))))
+  fun (N : Nat) =>
+  @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@Nat.cast.{0} Real Real.instNatCast N)
+    (@OfNat.ofNat.{0} Real 2
+      (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))))
+theorem Truncated.erdos_819 : @Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup
+  (@Filter.atTop.{0} Nat Nat.instPreorder)
+  (fun (N : Nat) =>
+    @Nat.cast.{0} Real Real.instNatCast
+      (@Finset.sup.{0, 0} Nat (Finset.{0} Nat) (@Lattice.toSemilatticeSup.{0} Nat Nat.instLattice) Nat.instOrderBot
+        (@Finset.powersetCard.{0} Nat (Nat.sqrt N)
+          (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) N))
+        fun (A : Finset.{0} Nat) =>
+        @Finset.card.{0} Nat
+          (@Inter.inter.{0} (Finset.{0} Nat) (@Finset.instInter.{0} Nat instDecidableEqNat)
+            (@HAdd.hAdd.{0, 0, 0} (Finset.{0} Nat) (Finset.{0} Nat) (Finset.{0} Nat)
+              (@instHAdd.{0} (Finset.{0} Nat) (@Finset.add.{0} Nat instDecidableEqNat instAddNat)) A A)
+            (@Finset.Icc.{0} Nat Nat.instPreorder Nat.instLocallyFiniteOrder (@OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))
+              N))))
+  fun (N : Nat) =>
+  @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@Nat.cast.{0} Real Real.instNatCast N)
+    (@OfNat.ofNat.{0} Real 2
+      (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+        (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))) :=
+Truncated.optimal
+'Truncated.erdos_819' depends on axioms: [propext, Classical.choice, Quot.sound]

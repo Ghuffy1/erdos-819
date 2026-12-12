@@ -1,0 +1,11 @@
+Run pristine mode verify
+head 0 0.0
+before 0 0.01
+digests 0 0.0
+build 0 108.17
+module 0 1.22
+TruncatedSums 0 5.93
+Check 0 6.28
+Inspect 0 5.23
+after 0 0.0
+Pristine verification passed.

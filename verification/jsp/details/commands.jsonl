@@ -1,0 +1,1 @@
+{"label": "extra", "cwd": "/project", "argv": ["lake", "env", "lean", "-j1", "-s", "65536", "/audit/Extra.lean"], "exit": 0, "elapsed_sec": 12.29, "log_sha256": "be2e751aa93e7bc98b5b9e627754da7a7897607e788fa1136db11484e1f25e6a"}

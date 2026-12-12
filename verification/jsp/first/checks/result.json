@@ -1,0 +1,379 @@
+{
+  "scope": "target_checks_only",
+  "semantic_verdict": "not_determined",
+  "preflight": {
+    "ready_for_target_checks": true,
+    "issues": [],
+    "head": "6f96d3046bfd1a40bde9b8958a702502212a2aa1",
+    "git_status": "?? TruncatedSums/AuditBridge.lean",
+    "toolchain_file": "leanprover/lean4:v4.19.0",
+    "file_sha256": {
+      "Deficit.lean": "3fe80604b1a0aaa87031ded29a98fbd419b97a160cbb091360d0d7153a19f303",
+      "TruncatedSums.lean": "36307aa2464504cb1e2b4934e4beb1ce6b666a21e782ca7622427174c49244d4",
+      "TruncatedSums/AuditBridge.lean": "c9f159a6b6c8cf4afe5cead9d709657a33472d55fe017c175145defb61c23ac2",
+      "lake-manifest.json": "a35730a96c16dcb2874f2adb6bcbb4df06141d87a10371ef0ce8ac5a9292da1b",
+      "lakefile.lean": null,
+      "lakefile.toml": "7938f751bcb261b21ef00deb8a84d9460970eb3d0156bfaa09f7783d7284162f",
+      "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    "manual_preconditions": [
+      "isolation and resource limits established",
+      "clean source build and trusted cache provenance recorded",
+      "actual dependency SHAs match fixed evidence",
+      "tool binaries are trusted and match the pinned toolchain",
+      "all untracked inputs and module/source mappings reviewed"
+    ],
+    "checker_compatibility": "not_probed; inspect pinned checker separately"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "--version"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/version-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 0.064,
+      "log_sha256": "dc1f8f58960933047871f7df82c5de73ea0f705617e101b7dd9413a418a2195d"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/version-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 0.365,
+      "log_sha256": "5362a246ce2545424db10a77de8fd4694f4cf8b0170dfd43fa727acf7f7f259b"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "build",
+        "+TruncatedSums"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/0000-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 1.167,
+      "log_sha256": "66efd5f70aed06f7f5bb0a0aa6ac94b5d9a88c8c77aef9a78cde2e98e4c2d2bf"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "env",
+        "lean",
+        "/project/TruncatedSums.lean"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/0000-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 4.276,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "env",
+        "lean",
+        "/audit/first/checks/Audit0000.lean"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/0000-2.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 3.326,
+      "log_sha256": "8e27360cc18fcb09215985a90103f320103130fed13ea9673d7f9fda2d81625a"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "build",
+        "+Deficit"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/0001-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 1.017,
+      "log_sha256": "a30d6eefe7ccec7803482bd446c3d48f7cc46ed86ba99cb839fca134dd7a5a3d"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "env",
+        "lean",
+        "/project/Deficit.lean"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/0001-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 3.526,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "env",
+        "lean",
+        "/audit/first/checks/Audit0001.lean"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/0001-2.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 1.969,
+      "log_sha256": "8543bb3807ffba6f5feea6dd6e4281732dffa049e2d02e910a08c5edd48f333a"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "build",
+        "+TruncatedSums.AuditBridge"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/0002-0.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 3.122,
+      "log_sha256": "a63d05f04a542703daddd8b0e861186e912a41cbdfd9b91a7a4df9f5fd9687c2"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "env",
+        "lean",
+        "/project/TruncatedSums/AuditBridge.lean"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/0002-1.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 2.471,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/lean/bin/lake",
+        "env",
+        "lean",
+        "/audit/first/checks/Audit0002.lean"
+      ],
+      "cwd": "/project",
+      "log": "/audit/first/checks/0002-2.log",
+      "exit_code": 0,
+      "status": "ok",
+      "seconds": 3.122,
+      "log_sha256": "d71d62a7a3360b6ecdf8aa765789bbdde80b3fe40c6ba93f95dd6288a95dd0c1"
+    }
+  ],
+  "targets": [
+    {
+      "id": "main",
+      "declaration": "Truncated.erdos_819",
+      "audit_file": "/audit/first/checks/Audit0000.lean",
+      "audit_sha256": "1382a05e6b3381fa6781052f42a863ab03a1eb86a3d269460cfb539213c9fd02",
+      "status": "standard_axioms_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/lean/bin/lake",
+            "build",
+            "+TruncatedSums"
+          ],
+          "cwd": "/project",
+          "log": "/audit/first/checks/0000-0.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 1.167,
+          "log_sha256": "66efd5f70aed06f7f5bb0a0aa6ac94b5d9a88c8c77aef9a78cde2e98e4c2d2bf"
+        },
+        {
+          "argv": [
+            "/lean/bin/lake",
+            "env",
+            "lean",
+            "/project/TruncatedSums.lean"
+          ],
+          "cwd": "/project",
+          "log": "/audit/first/checks/0000-1.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 4.276,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/lean/bin/lake",
+            "env",
+            "lean",
+            "/audit/first/checks/Audit0000.lean"
+          ],
+          "cwd": "/project",
+          "log": "/audit/first/checks/0000-2.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 3.326,
+          "log_sha256": "8e27360cc18fcb09215985a90103f320103130fed13ea9673d7f9fda2d81625a"
+        }
+      ]
+    },
+    {
+      "id": "attainment",
+      "declaration": "Truncated.attained",
+      "audit_file": "/audit/first/checks/Audit0001.lean",
+      "audit_sha256": "21eb9b64b7c7dd5b5f837dcb2bb9b8f2897a23b001c766d65810887a801a2909",
+      "status": "standard_axioms_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/lean/bin/lake",
+            "build",
+            "+Deficit"
+          ],
+          "cwd": "/project",
+          "log": "/audit/first/checks/0001-0.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 1.017,
+          "log_sha256": "a30d6eefe7ccec7803482bd446c3d48f7cc46ed86ba99cb839fca134dd7a5a3d"
+        },
+        {
+          "argv": [
+            "/lean/bin/lake",
+            "env",
+            "lean",
+            "/project/Deficit.lean"
+          ],
+          "cwd": "/project",
+          "log": "/audit/first/checks/0001-1.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 3.526,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/lean/bin/lake",
+            "env",
+            "lean",
+            "/audit/first/checks/Audit0001.lean"
+          ],
+          "cwd": "/project",
+          "log": "/audit/first/checks/0001-2.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 1.969,
+          "log_sha256": "8543bb3807ffba6f5feea6dd6e4281732dffa049e2d02e910a08c5edd48f333a"
+        }
+      ]
+    },
+    {
+      "id": "intended",
+      "declaration": "Review819.intended",
+      "audit_file": "/audit/first/checks/Audit0002.lean",
+      "audit_sha256": "4fe6edf83177113e9e9e5bd10f304ad5ca9086f9a16b91db98c770655a5756be",
+      "status": "standard_axioms_only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/lean/bin/lake",
+            "build",
+            "+TruncatedSums.AuditBridge"
+          ],
+          "cwd": "/project",
+          "log": "/audit/first/checks/0002-0.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 3.122,
+          "log_sha256": "a63d05f04a542703daddd8b0e861186e912a41cbdfd9b91a7a4df9f5fd9687c2"
+        },
+        {
+          "argv": [
+            "/lean/bin/lake",
+            "env",
+            "lean",
+            "/project/TruncatedSums/AuditBridge.lean"
+          ],
+          "cwd": "/project",
+          "log": "/audit/first/checks/0002-1.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 2.471,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/lean/bin/lake",
+            "env",
+            "lean",
+            "/audit/first/checks/Audit0002.lean"
+          ],
+          "cwd": "/project",
+          "log": "/audit/first/checks/0002-2.log",
+          "exit_code": 0,
+          "status": "ok",
+          "seconds": 3.122,
+          "log_sha256": "d71d62a7a3360b6ecdf8aa765789bbdde80b3fe40c6ba93f95dd6288a95dd0c1"
+        }
+      ]
+    }
+  ],
+  "mechanical_status": "standard_axioms_only",
+  "tool_versions": [
+    "Lake version 5.0.0-6caaee8 (Lean version 4.19.0)\n",
+    "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)\n"
+  ],
+  "after": {
+    "ready_for_target_checks": true,
+    "issues": [],
+    "head": "6f96d3046bfd1a40bde9b8958a702502212a2aa1",
+    "git_status": "?? TruncatedSums/AuditBridge.lean",
+    "toolchain_file": "leanprover/lean4:v4.19.0",
+    "file_sha256": {
+      "Deficit.lean": "3fe80604b1a0aaa87031ded29a98fbd419b97a160cbb091360d0d7153a19f303",
+      "TruncatedSums.lean": "36307aa2464504cb1e2b4934e4beb1ce6b666a21e782ca7622427174c49244d4",
+      "TruncatedSums/AuditBridge.lean": "c9f159a6b6c8cf4afe5cead9d709657a33472d55fe017c175145defb61c23ac2",
+      "lake-manifest.json": "a35730a96c16dcb2874f2adb6bcbb4df06141d87a10371ef0ce8ac5a9292da1b",
+      "lakefile.lean": null,
+      "lakefile.toml": "7938f751bcb261b21ef00deb8a84d9460970eb3d0156bfaa09f7783d7284162f",
+      "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    "manual_preconditions": [
+      "isolation and resource limits established",
+      "clean source build and trusted cache provenance recorded",
+      "actual dependency SHAs match fixed evidence",
+      "tool binaries are trusted and match the pinned toolchain",
+      "all untracked inputs and module/source mappings reviewed"
+    ],
+    "checker_compatibility": "not_probed; inspect pinned checker separately"
+  },
+  "inputs_stable": true,
+  "manifest_sha256": "1398f624323f64419d18bb99141ee7fd74c1b2cb223f06f7b9919f238b7a6594",
+  "script_sha256": "5db45dddcb4d588bc27e7c7161fbca5cedaa3e73e1c40843d21f5a214323cd07",
+  "exit_code": 0
+}

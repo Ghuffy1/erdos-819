@@ -1,0 +1,232 @@
+ℹ [2009/2024] Built ROCore.Recovery
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:264:0: 'RO0001.Recovery.realizes_cons' depends on axioms: [propext]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:265:0: 'RO0001.Recovery.realizes_of_total' depends on axioms: [propext]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:266:0: 'RO0001.Recovery.synchronizing_digit' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:267:0: 'RO0001.Recovery.physical_address' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:268:0: 'RO0001.Recovery.switch_edge' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:269:0: 'RO0001.Recovery.step_of_modular_cover' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:270:0: 'RO0001.Recovery.digits_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:271:0: 'RO0001.Recovery.physical_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:272:0: 'RO0001.Recovery.coarse_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:273:0: 'RO0001.Recovery.projective_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:274:0: 'RO0001.Recovery.private_request' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Recovery.lean:275:0: 'RO0001.Recovery.no_foreign_slot' depends on axioms: [propext]
+✔ [2010/2024] Built Deficit
+✔ [2013/2024] Built Progressions
+ℹ [2014/2024] Built ROCore.Universal
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:83:0: 'ROCore.Universal.phaseCRT' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:84:0: 'ROCore.Universal.singerOrder_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:85:0: 'ROCore.Universal.singerOrder_odd' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:86:0: 'ROCore.Universal.fieldSize_gt_index' depends on axioms: [propext]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:142:0: 'ROCore.Universal.unique_pair_of_sum_difference' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:189:0: 'ROCore.Universal.twice_self_sum_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:190:0: 'ROCore.Universal.three_fifths_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:353:0: 'ROCore.Universal.FiberMass.joint_fiber' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:354:0: 'ROCore.Universal.FiberMass.joint_loss' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:355:0: 'ROCore.Universal.FiberMass.block_loss_bound' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:417:0: 'ROCore.Universal.FiberMass.target_retention' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:453:0: 'ROCore.Universal.selected_independent' does not depend on any axioms
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:454:0: 'ROCore.Universal.match_hits_exactly_one' does not depend on any axioms
+info: ./././vendor/DiscoveryLab/ROCore/Universal.lean:455:0: 'ROCore.Universal.ordered_eq_twice_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2015/2052] Built ROCore.Singer
+info: ./././vendor/DiscoveryLab/ROCore/Singer.lean:93:0: 'ROCore.Singer.ratio_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Singer.lean:157:0: 'ROCore.Singer.exists_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Singer.lean:158:0: 'ROCore.Singer.projective_ratio_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Singer.lean:159:0: 'ROCore.Singer.point_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Singer.lean:222:0: 'ROCore.Singer.difference_set_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Singer.lean:223:0: 'ROCore.Singer.projective_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Singer.lean:281:0: 'ROCore.Singer.singer_of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Singer.lean:282:0: 'ROCore.Singer.singer_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2033/2052] Built ROCore.PhaseTable
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseTable.lean:32:0: automatically included section variable(s) unused in theorem 'ROCore.PhaseTable.box_nonempty':
+  [AddCommGroup R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseTable.lean:48:0: automatically included section variable(s) unused in theorem 'ROCore.PhaseTable.mass_nonneg':
+  [AddCommGroup R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseTable.lean:75:0: automatically included section variable(s) unused in theorem 'ROCore.PhaseTable.adj_symm':
+  [Fintype R]
+  [DecidableEq R]
+  [AddCommGroup R]
+  [∀ (i : Index R k), NeZero (Q i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] [AddCommGroup R] [∀ (i : Index R k), NeZero (Q i)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseTable.lean:82:8: automatically included section variable(s) unused in theorem '_private.ROCore.PhaseTable.0.ROCore.PhaseTable.makes_block':
+  [Fintype R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: ./././vendor/DiscoveryLab/ROCore/PhaseTable.lean:124:0: 'ROCore.PhaseTable.mass_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/PhaseTable.lean:125:0: 'ROCore.PhaseTable.selected_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/PhaseTable.lean:126:0: 'ROCore.PhaseTable.retained_pair_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2035/2052] Built ROCore.DigitShift
+info: ./././vendor/DiscoveryLab/ROCore/DigitShift.lean:79:0: 'RO0001.DigitShift.exists_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2037/2052] Built Model
+info: ./././vendor/DiscoveryLab/Model.lean:200:0: 'RO.mem_ISum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/Model.lean:201:0: 'RO.mem_PSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/Model.lean:202:0: 'RO.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/Model.lean:203:0: 'RO.card_assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/Model.lean:204:0: 'RO.outer_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/Model.lean:205:0: 'RO.copy_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/Model.lean:206:0: 'RO.budget_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/Model.lean:207:0: 'RO.full_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/Model.lean:208:0: 'RO.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2038/2053] Built ROCore.PhaseLocal
+info: ./././vendor/DiscoveryLab/ROCore/PhaseLocal.lean:102:0: 'ROCore.PhaseTable.support_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/PhaseLocal.lean:103:0: 'ROCore.PhaseTable.active_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2040/2056] Built Bounds
+⚠ [2041/2056] Built ROCore.Cyclic
+warning: ./././vendor/DiscoveryLab/ROCore/Cyclic.lean:179:5: unused variable `hh`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+info: ./././vendor/DiscoveryLab/ROCore/Cyclic.lean:203:0: 'ROCore.Cyclic.factorial_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Cyclic.lean:204:0: 'ROCore.Cyclic.long_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Cyclic.lean:205:0: 'ROCore.Cyclic.factorial_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Cyclic.lean:206:0: 'ROCore.Cyclic.long_in_aperture' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Cyclic.lean:207:0: 'ROCore.Cyclic.long_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Cyclic.lean:208:0: 'ROCore.Cyclic.numbered_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2042/2062] Built ROCore.DigitWords
+info: ./././vendor/DiscoveryLab/ROCore/DigitWords.lean:87:0: 'ROCore.DigitWords.few_unsynchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/DigitWords.lean:88:0: 'ROCore.DigitWords.enough_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2043/2063] Built ROCore.Discount
+info: ./././vendor/DiscoveryLab/ROCore/Discount.lean:148:0: 'RO0001.Discount.own_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Discount.lean:149:0: 'RO0001.Discount.different_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Discount.lean:150:0: 'RO0001.Discount.dual_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Discount.lean:151:0: 'RO0001.Discount.dual_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2044/2063] Built ROCore.PhaseProduct
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseProduct.lean:21:8: automatically included section variable(s) unused in theorem '_private.ROCore.PhaseProduct.0.ROCore.PhaseTable.reverse_mask_card':
+  [Fintype R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseProduct.lean:45:8: automatically included section variable(s) unused in theorem '_private.ROCore.PhaseProduct.0.ROCore.PhaseTable.active_uniform':
+  [Fintype R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: ./././vendor/DiscoveryLab/ROCore/PhaseProduct.lean:144:0: 'ROCore.PhaseTable.bad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/PhaseProduct.lean:145:0: 'ROCore.PhaseTable.retained_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/PhaseProduct.lean:146:0: 'ROCore.PhaseTable.target_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2045/2063] Built ROCore.Blocks
+info: ./././vendor/DiscoveryLab/ROCore/Blocks.lean:75:0: 'RO0001.Blocks.graph_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Blocks.lean:76:0: 'RO0001.Blocks.ambient_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Blocks.lean:77:0: 'RO0001.Blocks.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2046/2063] Built ROCore.Specialization
+info: ./././vendor/DiscoveryLab/ROCore/Specialization.lean:221:0: 'RO0001.Specialization.obstruction_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Specialization.lean:222:0: 'RO0001.Specialization.value_ne_of_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Specialization.lean:223:0: 'RO0001.Specialization.certificate_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Specialization.lean:224:0: 'RO0001.Specialization.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Specialization.lean:225:0: 'RO0001.Specialization.finite_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Specialization.lean:226:0: 'RO0001.Specialization.simultaneous_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Specialization.lean:227:0: 'RO0001.Specialization.normalized_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2047/2063] Built ROCore.DigitFamily
+info: ./././vendor/DiscoveryLab/ROCore/DigitFamily.lean:102:0: 'RO0001.DigitFamily.shifted_color_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/DigitFamily.lean:103:0: 'RO0001.DigitFamily.shifted_pair_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/DigitFamily.lean:104:0: 'RO0001.DigitFamily.mixed_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/DigitFamily.lean:105:0: 'RO0001.DigitFamily.pair_shift_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2048/2063] Built ROCore.BuffersPacking
+warning: ./././vendor/DiscoveryLab/ROCore/BuffersPacking.lean:13:4: unused variable `a`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+info: ./././vendor/DiscoveryLab/ROCore/BuffersPacking.lean:98:0: 'ROCore.Buffers.pack_few_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/BuffersPacking.lean:99:0: 'ROCore.Buffers.pack_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2049/2068] Built ROCore.MatchingSlopes
+info: ./././vendor/DiscoveryLab/ROCore/MatchingSlopes.lean:99:0: 'RO0001.MatchingSlopes.slope_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2050/2072] Built ROCore.Operators
+info: ./././vendor/DiscoveryLab/ROCore/Operators.lean:133:0: 'RO0001.Operators.choose_operators' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Operators.lean:134:0: 'RO0001.Operators.block_operators' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2051/2072] Built ROCore.BuffersSchedule
+info: ./././vendor/DiscoveryLab/ROCore/BuffersSchedule.lean:125:0: 'ROCore.Buffers.scheduled' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2053/2078] Built ROCore.Construction
+info: ./././vendor/DiscoveryLab/ROCore/Construction.lean:130:0: 'ROCore.small_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Construction.lean:131:0: 'ROCore.append_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Construction.lean:132:0: 'ROCore.fill_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2054/2078] Built ROCore.PhaseMass
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseMass.lean:18:0: automatically included section variable(s) unused in theorem 'ROCore.PhaseTable.DataOK.nonempty':
+  [Fintype R]
+  [DecidableEq R]
+  [AddCommGroup R]
+  [∀ (i : Index R k), NeZero (Q i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype R] [DecidableEq R] [AddCommGroup R] [∀ (i : Index R k), NeZero (Q i)] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseMass.lean:24:0: automatically included section variable(s) unused in theorem 'ROCore.PhaseTable.relative_count':
+  [AddCommGroup R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup R] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseMass.lean:25:28: unused variable `hδ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+info: ./././vendor/DiscoveryLab/ROCore/PhaseMass.lean:111:0: 'ROCore.PhaseTable.relative_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/PhaseMass.lean:112:0: 'ROCore.PhaseTable.retained_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2055/2078] Built ROCore.Buffers
+info: ./././vendor/DiscoveryLab/ROCore/Buffers.lean:74:0: 'ROCore.Buffers.exists_buffers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2056/2078] Built ROCore.Transfer
+info: ./././vendor/DiscoveryLab/ROCore/Transfer.lean:446:0: 'ROCore.Transfer.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Transfer.lean:447:0: 'ROCore.Transfer.all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Transfer.lean:448:0: 'ROCore.Transfer.second_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Transfer.lean:449:0: 'ROCore.Transfer.lift_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Transfer.lean:450:0: 'ROCore.Transfer.lift_common_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Transfer.lean:451:0: 'ROCore.Transfer.badBands_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Transfer.lean:452:0: 'ROCore.Transfer.badBands_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Transfer.lean:453:0: 'ROCore.Transfer.groupBudget_bound' depends on axioms: [propext, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Transfer.lean:454:0: 'ROCore.Transfer.repair_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2057/2078] Built ROCore.FactorialTransfer
+info: ./././vendor/DiscoveryLab/ROCore/FactorialTransfer.lean:169:0: 'ROCore.Transfer.factorial_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/FactorialTransfer.lean:170:0: 'ROCore.Transfer.factorial_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2058/2078] Built ROCore.AmplifiedSeed
+info: ./././vendor/DiscoveryLab/ROCore/AmplifiedSeed.lean:142:0: 'ROCore.Amplified.excluded_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/AmplifiedSeed.lean:143:0: 'ROCore.Amplified.make_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2059/2078] Built ROCore.Matching
+warning: ./././vendor/DiscoveryLab/ROCore/Matching.lean:105:91: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ./././vendor/DiscoveryLab/ROCore/Matching.lean:157:0: 'RO0001.Matching.compatible_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/Matching.lean:158:0: 'RO0001.Matching.private_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2060/2078] Built ROCore.PrivateCoordinates
+info: ./././vendor/DiscoveryLab/ROCore/PrivateCoordinates.lean:70:0: 'ROCore.PrivateCoordinates.coordinate_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2061/2078] Built ROCore.PhaseDensity
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseDensity.lean:40:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ./././vendor/DiscoveryLab/ROCore/PhaseDensity.lean:42:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ./././vendor/DiscoveryLab/ROCore/PhaseDensity.lean:66:0: 'ROCore.PhaseTable.full_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2062/2078] Built ROCore.TagWords
+info: ./././vendor/DiscoveryLab/ROCore/TagWords.lean:90:0: 'ROCore.TagWords.pack_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/TagWords.lean:91:0: 'ROCore.TagWords.pack_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2063/2078] Built ROCore.MicroAddresses
+info: ./././vendor/DiscoveryLab/ROCore/MicroAddresses.lean:73:0: 'ROCore.MicroAddresses.good_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/MicroAddresses.lean:74:0: 'ROCore.MicroAddresses.excluded_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2064/2078] Built ROCore.TagFibers
+info: ./././vendor/DiscoveryLab/ROCore/TagFibers.lean:80:0: 'ROCore.TagFibers.fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/TagFibers.lean:81:0: 'ROCore.TagFibers.fiber_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/TagFibers.lean:82:0: 'ROCore.TagFibers.chosen_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2065/2078] Built ROCore.PhaseTheorem
+info: ./././vendor/DiscoveryLab/ROCore/PhaseTheorem.lean:73:0: 'ROCore.PhaseTable.choose_supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/PhaseTheorem.lean:74:0: 'ROCore.PhaseTable.choose_repetitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/PhaseTheorem.lean:75:0: 'ROCore.PhaseTable.cyclicize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2066/2078] Built ROCore.BufferResponse
+info: ./././vendor/DiscoveryLab/ROCore/BufferResponse.lean:76:0: 'ROCore.BufferResponse.bad_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/BufferResponse.lean:77:0: 'ROCore.BufferResponse.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2067/2078] Built ROCore.UniversalLaw
+info: ./././vendor/DiscoveryLab/ROCore/UniversalLaw.lean:106:0: 'ROCore.PhaseTable.exists_cyclic_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/UniversalLaw.lean:107:0: 'ROCore.PhaseTable.universal_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/UniversalLaw.lean:146:0: 'ROCore.PhaseTable.CyclicLaw.ordered_eq_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ./././vendor/DiscoveryLab/ROCore/UniversalLaw.lean:147:0: 'ROCore.PhaseTable.universal_oriented_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2068/2078] Built ROCore.Deployment
+info: ./././vendor/DiscoveryLab/ROCore/Deployment.lean:137:0: 'ROCore.Deployment.realize_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2069/2078] Built ROCore.EconomicalBuffers
+info: ./././vendor/DiscoveryLab/ROCore/EconomicalBuffers.lean:88:0: 'ROCore.Deployment.economical_buffers' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2070/2078] Built Base
+✔ [2071/2078] Built Slots819
+✔ [2072/2078] Built Phase
+✔ [2073/2078] Built Combine819
+✔ [2074/2078] Built Tracks
+✔ [2075/2078] Built Seed819
+✔ [2076/2078] Built TruncatedSums
+✔ [2077/2078] Built Interval
+Build completed successfully.

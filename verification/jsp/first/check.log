@@ -1,0 +1,15 @@
+def Truncated.best : ℕ → ℕ :=
+fun N => (powersetCard N.sqrt (Icc 1 N)).sup (Truncated.score N)
+def Truncated.score : ℕ → Finset ℕ → ℕ :=
+fun N A => #((A + A) ∩ Icc 1 N)
+theorem Truncated.erdos_819 : (fun N => ↑((powersetCard N.sqrt (Icc 1 N)).sup fun A => #((A + A) ∩ Icc 1 N))) ~[atTop]
+  fun N => ↑N / 2 :=
+Truncated.optimal
+'Truncated.erdos_819' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncated.limit_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncated.from_oversized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncated.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncated.lift_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncated.loss_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncated.cyclic_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncated.interval_implies_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

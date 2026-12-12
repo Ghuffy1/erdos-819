@@ -1,0 +1,5 @@
+Run details mode extra
+Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39
+uid 64052 base /project path /lean/bin:/usr/bin:/bin
+begin extra
+extra exit 0 duration 12.29

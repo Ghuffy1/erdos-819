@@ -1,0 +1,70 @@
+Review819.intended : @Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup
+  (@Filter.atTop.{0} Nat Nat.instPreorder) (fun (N : Nat) => @Nat.cast.{0} Real Real.instNatCast (Review819.maximum N))
+  fun (N : Nat) =>
+  @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@Nat.cast.{0} Real Real.instNatCast N)
+    (@OfNat.ofNat.{0} Real 2
+      (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))))
+theorem Review819.intended : @Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup
+  (@Filter.atTop.{0} Nat Nat.instPreorder) (fun (N : Nat) => @Nat.cast.{0} Real Real.instNatCast (Review819.maximum N))
+  fun (N : Nat) =>
+  @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+    (@Nat.cast.{0} Real Real.instNatCast N)
+    (@OfNat.ofNat.{0} Real 2
+      (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+        (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))) :=
+@letFun.{0, 0} (@Eq.{1} (Nat → Nat) Review819.maximum Truncated.best)
+  (fun (e : @Eq.{1} (Nat → Nat) Review819.maximum Truncated.best) =>
+    @Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (fun (N : Nat) => @Nat.cast.{0} Real Real.instNatCast (Review819.maximum N)) fun (N : Nat) =>
+      @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@Nat.cast.{0} Real Real.instNatCast N)
+        (@OfNat.ofNat.{0} Real 2
+          (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+            (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))))
+  (@funext.{1, 1} Nat (fun (x : Nat) => Nat) Review819.maximum Truncated.best Review819.agrees)
+  fun (e : @Eq.{1} (Nat → Nat) Review819.maximum Truncated.best) =>
+  @Eq.mpr.{0}
+    (@Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (fun (N : Nat) => @Nat.cast.{0} Real Real.instNatCast (Review819.maximum N)) fun (N : Nat) =>
+      @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@Nat.cast.{0} Real Real.instNatCast N)
+        (@OfNat.ofNat.{0} Real 2
+          (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+            (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))))
+    (@Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup (@Filter.atTop.{0} Nat Nat.instPreorder)
+      (fun (N : Nat) => @Nat.cast.{0} Real Real.instNatCast (Truncated.best N)) fun (N : Nat) =>
+      @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+        (@Nat.cast.{0} Real Real.instNatCast N)
+        (@OfNat.ofNat.{0} Real 2
+          (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+            (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))))
+    (@id.{0}
+      (@Eq.{1} Prop
+        (@Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (fun (N : Nat) => @Nat.cast.{0} Real Real.instNatCast (Review819.maximum N)) fun (N : Nat) =>
+          @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@Nat.cast.{0} Real Real.instNatCast N)
+            (@OfNat.ofNat.{0} Real 2
+              (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+                (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))))
+        (@Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup (@Filter.atTop.{0} Nat Nat.instPreorder)
+          (fun (N : Nat) => @Nat.cast.{0} Real Real.instNatCast (Truncated.best N)) fun (N : Nat) =>
+          @HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+            (@Nat.cast.{0} Real Real.instNatCast N)
+            (@OfNat.ofNat.{0} Real 2
+              (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+                (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)))))))
+      (@congrArg.{1, 1} (Nat → Nat) Prop Review819.maximum Truncated.best
+        (fun (_a : Nat → Nat) =>
+          @Asymptotics.IsEquivalent.{0, 0} Nat Real Real.normedAddCommGroup (@Filter.atTop.{0} Nat Nat.instPreorder)
+            (fun (N : Nat) => @Nat.cast.{0} Real Real.instNatCast (_a N)) fun (N : Nat) =>
+            @HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              (@Nat.cast.{0} Real Real.instNatCast N)
+              (@OfNat.ofNat.{0} Real 2
+                (@instOfNatAtLeastTwo.{0} Real 2 Real.instNatCast
+                  (@instNatAtLeastTwo (@OfNat.ofNat.{0} Nat 0 (instOfNatNat 0))))))
+        e))
+    Truncated.erdos_819
+'Review819.intended' depends on axioms: [propext, Classical.choice, Quot.sound]

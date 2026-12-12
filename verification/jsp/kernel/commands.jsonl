@@ -1,0 +1,1 @@
+{"label": "replay", "cwd": "/project", "argv": ["lake", "env", "lean", "-j1", "-s", "65536", "--run", "/audit/Replay.lean"], "exit": 0, "elapsed_sec": 17.31, "log_sha256": "03b8aa4d10b60384e3105c36c135a23f981d4dc9283b6a10619da60e17256ea1"}

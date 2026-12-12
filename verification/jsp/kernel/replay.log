@@ -1,0 +1,157 @@
+PANIC at _private.Lean.Environment.0.Lean.AsyncConsts.add Lean.Environment:436:4: duplicate normalized declaration name _private.ROCore.BuffersPacking.0.RO0001.Recovery.period.match_1.splitter vs. _private.ROCore.Recovery.0.RO0001.Recovery.period.match_1.splitter
+backtrace:
+/lean/lib/lean/libleanshared.so(+0x7c9a992) [0x75cfeea9a992]
+/lean/lib/lean/libleanshared.so(lean_panic+0x4e) [0x75cfeea9a8ae]
+/lean/lib/lean/libleanshared.so(lean_panic_fn+0x15) [0x75cfeea9aa25]
+/lean/lib/lean/libleanshared.so(l_List_foldl___at___private_Lean_Environment_0__Lean_Environment_updateBaseAfterKernelAdd___spec__1+0x216) [0x75cfe86e4eb6]
+/lean/lib/lean/libleanshared.so(lean_elab_environment_update_base_after_kernel_add+0x17f) [0x75cfe86e50bf]
+/lean/lib/lean/libleanshared.so(_ZNK4lean16elab_environment3addERKNS_11declarationEb+0xba) [0x75cfee7c001a]
+/lean/lib/lean/libleanshared.so(+0x79c0719) [0x75cfee7c0719]
+/lean/lib/lean/libleanshared.so(+0x79c11db) [0x75cfee7c11db]
+/lean/lib/lean/libleanshared.so(lean_elab_add_decl+0x65) [0x75cfee7c0195]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_addDeclCore+0x3d5) [0x75cfe86ad335]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_Replay_addDecl+0xb0) [0x75cfe8734fc0]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_Replay_replayConstant+0x18cd) [0x75cfe87394ed]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0x1dc) [0x75cfe873ae7c]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_replay+0x23b) [0x75cfe8741cdb]
+/lean/lib/lean/libleanshared.so(+0x7a5c138) [0x75cfee85c138]
+/lean/lib/lean/libleanshared.so(+0x7a5a357) [0x75cfee85a357]
+/lean/lib/lean/libleanshared.so(+0x7a5dfe3) [0x75cfee85dfe3]
+/lean/lib/lean/libleanshared.so(+0x7a5dc67) [0x75cfee85dc67]
+/lean/lib/lean/libleanshared.so(+0x7a5d80f) [0x75cfee85d80f]
+/lean/lib/lean/libleanshared.so(lean_apply_1+0x175) [0x75cfeeaa6045]
+/lean/lib/lean/libleanshared.so(+0x7a56983) [0x75cfee856983]
+/lean/lib/lean/libleanshared.so(+0x7a5e499) [0x75cfee85e499]
+/lean/lib/lean/libleanshared.so(+0x7a56071) [0x75cfee856071]
+/lean/lib/lean/libleanshared.so(_ZN4lean2ir8run_mainERKNS_16elab_environmentERKNS_7optionsEiPPc+0x87) [0x75cfee855437]
+/lean/lib/lean/libleanshared.so(lean_main+0x29d8) [0x75cfe8196218]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x75cfe6a2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x75cfe6a2a28b]
+lean(_start+0x2a) [0x557a1b0e48ca]
+PANIC at _private.Lean.Environment.0.Lean.AsyncConsts.add Lean.Environment:436:4: duplicate normalized declaration name _private.ROCore.Recovery.0.RO0001.Recovery.period.match_1.eq_1 vs. _private.ROCore.BuffersPacking.0.RO0001.Recovery.period.match_1.eq_1
+backtrace:
+/lean/lib/lean/libleanshared.so(+0x7c9a992) [0x75cfeea9a992]
+/lean/lib/lean/libleanshared.so(lean_panic+0x4e) [0x75cfeea9a8ae]
+/lean/lib/lean/libleanshared.so(lean_panic_fn+0x15) [0x75cfeea9aa25]
+/lean/lib/lean/libleanshared.so(l_List_foldl___at___private_Lean_Environment_0__Lean_Environment_updateBaseAfterKernelAdd___spec__1+0x216) [0x75cfe86e4eb6]
+/lean/lib/lean/libleanshared.so(lean_elab_environment_update_base_after_kernel_add+0x17f) [0x75cfe86e50bf]
+/lean/lib/lean/libleanshared.so(_ZNK4lean16elab_environment3addERKNS_11declarationEb+0xba) [0x75cfee7c001a]
+/lean/lib/lean/libleanshared.so(+0x79c0719) [0x75cfee7c0719]
+/lean/lib/lean/libleanshared.so(+0x79c11db) [0x75cfee7c11db]
+/lean/lib/lean/libleanshared.so(lean_elab_add_decl+0x65) [0x75cfee7c0195]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_addDeclCore+0x3d5) [0x75cfe86ad335]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_Replay_addDecl+0xb0) [0x75cfe8734fc0]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_Replay_replayConstant+0x18cd) [0x75cfe87394ed]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0x1dc) [0x75cfe873ae7c]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_replay+0x23b) [0x75cfe8741cdb]
+/lean/lib/lean/libleanshared.so(+0x7a5c138) [0x75cfee85c138]
+/lean/lib/lean/libleanshared.so(+0x7a5a357) [0x75cfee85a357]
+/lean/lib/lean/libleanshared.so(+0x7a5dfe3) [0x75cfee85dfe3]
+/lean/lib/lean/libleanshared.so(+0x7a5dc67) [0x75cfee85dc67]
+/lean/lib/lean/libleanshared.so(+0x7a5d80f) [0x75cfee85d80f]
+/lean/lib/lean/libleanshared.so(lean_apply_1+0x175) [0x75cfeeaa6045]
+/lean/lib/lean/libleanshared.so(+0x7a56983) [0x75cfee856983]
+/lean/lib/lean/libleanshared.so(+0x7a5e499) [0x75cfee85e499]
+/lean/lib/lean/libleanshared.so(+0x7a56071) [0x75cfee856071]
+/lean/lib/lean/libleanshared.so(_ZN4lean2ir8run_mainERKNS_16elab_environmentERKNS_7optionsEiPPc+0x87) [0x75cfee855437]
+/lean/lib/lean/libleanshared.so(lean_main+0x29d8) [0x75cfe8196218]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x75cfe6a2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x75cfe6a2a28b]
+lean(_start+0x2a) [0x557a1b0e48ca]
+PANIC at _private.Lean.Environment.0.Lean.AsyncConsts.add Lean.Environment:436:4: duplicate normalized declaration name _private.ROCore.BuffersPacking.0.RO0001.Recovery.period.match_1.eq_2 vs. _private.ROCore.Recovery.0.RO0001.Recovery.period.match_1.eq_2
+backtrace:
+/lean/lib/lean/libleanshared.so(+0x7c9a992) [0x75cfeea9a992]
+/lean/lib/lean/libleanshared.so(lean_panic+0x4e) [0x75cfeea9a8ae]
+/lean/lib/lean/libleanshared.so(lean_panic_fn+0x15) [0x75cfeea9aa25]
+/lean/lib/lean/libleanshared.so(l_List_foldl___at___private_Lean_Environment_0__Lean_Environment_updateBaseAfterKernelAdd___spec__1+0x216) [0x75cfe86e4eb6]
+/lean/lib/lean/libleanshared.so(lean_elab_environment_update_base_after_kernel_add+0x17f) [0x75cfe86e50bf]
+/lean/lib/lean/libleanshared.so(_ZNK4lean16elab_environment3addERKNS_11declarationEb+0xba) [0x75cfee7c001a]
+/lean/lib/lean/libleanshared.so(+0x79c0719) [0x75cfee7c0719]
+/lean/lib/lean/libleanshared.so(+0x79c11db) [0x75cfee7c11db]
+/lean/lib/lean/libleanshared.so(lean_elab_add_decl+0x65) [0x75cfee7c0195]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_addDeclCore+0x3d5) [0x75cfe86ad335]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_Replay_addDecl+0xb0) [0x75cfe8734fc0]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_Replay_replayConstant+0x18cd) [0x75cfe87394ed]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0x1dc) [0x75cfe873ae7c]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_RBNode_forIn_visit___at_Lean_Environment_Replay_replayConstants___spec__1+0xfb) [0x75cfe873ad9b]
+/lean/lib/lean/libleanshared.so(l_Lean_Environment_replay+0x23b) [0x75cfe8741cdb]
+/lean/lib/lean/libleanshared.so(+0x7a5c138) [0x75cfee85c138]
+/lean/lib/lean/libleanshared.so(+0x7a5a357) [0x75cfee85a357]
+/lean/lib/lean/libleanshared.so(+0x7a5dfe3) [0x75cfee85dfe3]
+/lean/lib/lean/libleanshared.so(+0x7a5dc67) [0x75cfee85dc67]
+/lean/lib/lean/libleanshared.so(+0x7a5d80f) [0x75cfee85d80f]
+/lean/lib/lean/libleanshared.so(lean_apply_1+0x175) [0x75cfeeaa6045]
+/lean/lib/lean/libleanshared.so(+0x7a56983) [0x75cfee856983]
+/lean/lib/lean/libleanshared.so(+0x7a5e499) [0x75cfee85e499]
+/lean/lib/lean/libleanshared.so(+0x7a56071) [0x75cfee856071]
+/lean/lib/lean/libleanshared.so(_ZN4lean2ir8run_mainERKNS_16elab_environmentERKNS_7optionsEiPPc+0x87) [0x75cfee855437]
+/lean/lib/lean/libleanshared.so(lean_main+0x29d8) [0x75cfe8196218]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x75cfe6a2a1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x75cfe6a2a28b]
+lean(_start+0x2a) [0x557a1b0e48ca]
+source Base 54
+source Combine819 1
+source Model 139
+source Phase 10
+source Seed819 2
+source Slots819 3
+source Tracks 37
+source ROCore.AmplifiedSeed 56
+source ROCore.Blocks 34
+source ROCore.BufferResponse 77
+source ROCore.Buffers 13
+source ROCore.BuffersPacking 52
+source ROCore.BuffersSchedule 42
+source ROCore.Construction 49
+source ROCore.Cyclic 67
+source ROCore.Deployment 9
+source ROCore.DigitFamily 31
+source ROCore.DigitShift 13
+source ROCore.DigitWords 10
+source ROCore.Discount 45
+source ROCore.EconomicalBuffers 3
+source ROCore.FactorialTransfer 56
+source ROCore.Matching 31
+source ROCore.MatchingSlopes 28
+source ROCore.MicroAddresses 64
+source ROCore.Operators 27
+source ROCore.PhaseDensity 2
+source ROCore.PhaseLocal 22
+source ROCore.PhaseMass 20
+source ROCore.PhaseProduct 26
+source ROCore.PhaseTable 25
+source ROCore.PhaseTheorem 26
+source ROCore.PrivateCoordinates 2
+source ROCore.Recovery 74
+source ROCore.Singer 49
+source ROCore.Specialization 38
+source ROCore.TagFibers 10
+source ROCore.TagWords 30
+source ROCore.Transfer 138
+source ROCore.Universal 167
+source ROCore.UniversalLaw 14
+source Deficit 60
+source Progressions 19
+source Bounds 16
+source TruncatedSums 8
+source Interval 6
+source TruncatedSums.AuditBridge 18
+project modules 47, declarations 1723, unsafe or partial 638, new 1723
+replayed Truncated.erdos_819
+replayed Truncated.attained
+replayed Truncated.interval_implies_sharp
+replayed Truncated.limit_half
+replayed Truncated.lift_progressions
+replayed E819.seed
+replayed Review819.intended
+Kernel replay passed.
