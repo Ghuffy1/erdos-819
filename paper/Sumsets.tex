@@ -1,0 +1,822 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.75in,centering,headsep=17pt,headheight=14pt]{geometry}
+\usepackage{amssymb,amsmath,hyperref}
+\hypersetup{hidelinks,unicode,pdftitle={Quasi-Sidon sets and the truncated sumset problem of Erdős and Freud},pdfauthor={Will Howe, Grant Huffman, Jensen Kohlmeyer, Liam Kruer}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cyc}[1]{\Z/#1\Z}
+\DeclareMathOperator{\Var}{Var}
+\setlength{\emergencystretch}{1.2em}
+\title[Quasi-Sidon sets and truncated sumsets]{Quasi-Sidon sets and the truncated sumset\\problem of Erd\H os and Freud}
+\author[W. Howe]{Will Howe}
+\author[G. Huffman]{Grant Huffman}
+\author[J. Kohlmeyer]{Jensen Kohlmeyer}
+\author[L. Kruer]{Liam Kruer}
+\date{December 12, 2026}
+\subjclass[2020]{Primary 11B13, Secondary 11B34, 11T24}
+\keywords{Truncated sumsets, quasi-Sidon sets, Jacobi sums, induced matchings}
+\begin{document}
+\begin{abstract}
+Let $f(N)$ be the largest possible number of distinct sums in $[1,N]$
+formed by two elements of a set of $\floor{\sqrt N}$ positive integers
+at most $N$, with repetition allowed. We give two proofs that
+$f(N)\sim N/2$. The first constructs sets $S\subseteq[1,M]$ of size
+$(3/2+o(1))\sqrt M$ for which all but $o(M)$ unordered pairs have
+distinct sums. We use Jacobi sums to choose a sparse digit set, organize
+nearby sums into induced matchings, and encode the edges by congruences.
+The second proof uses a finite cyclic construction of Discovery Lab.
+Replacing its residues by arithmetic progressions with pairwise coprime
+steps gives the required sets at every sufficiently large scale.
+\end{abstract}
+\maketitle
+\section{The truncated sumset problem}\label{sec:intro}
+
+Throughout, intervals of integers include their endpoints unless indicated
+otherwise. Write $[N]=\{1,\ldots,N\}$ and $k_N=\floor{\sqrt N}$. For
+$A\subseteq[N]$ let $A+A=\{a+b:a,b\in A\}$. A sum is counted once,
+irrespective of how many times it occurs. The question of Erd\H os and
+Freud \cite{E,EF}, also listed as Problem~819 in \cite{Bloom}, concerns
+\begin{equation}\label{eq:f}
+ f(N)=\max_{\substack{A\subseteq[N]\\ |A|=k_N}}
+          \abs{(A+A)\cap[N]} .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+As $N\to\infty$ through the positive integers,
+\[
+                         f(N)\sim\frac N2 .
+\]
+\end{theorem}
+
+There are $\binom{k_N+1}{2}$ unordered pairs with repetition. The
+challenge is to keep almost all their sums distinct while keeping the
+sums in the prescribed interval. Erd\H os and Freud \cite[p.~204]{EF}
+related this question to sets with few repeated sums. The same asymptotic
+as in Theorem~\ref{thm:main} has been obtained by Davis~\cite{Davis}
+and by Discovery Lab~\cite{DL}. Davis treats a broader family of
+sumset problems. Discovery Lab constructs a nearly complete sumset
+in a cyclic group.
+
+Our first argument uses the following interval construction. For a finite
+set $S$ of integers define its \emph{deficit} by
+\begin{equation}\label{eq:defect}
+ \Delta(S)=\binom{|S|+1}{2}-|S+S|.
+\end{equation}
+We call a sequence of sets with $|S|\to\infty$ \emph{quasi-Sidon}
+if $\Delta(S)=o(|S|^2)$.
+
+\begin{theorem}\label{thm:interval}
+For every sufficiently large integer $M$ there is a set $S_M\subseteq[M]$
+such that
+\[
+ |S_M|=(3/2+o(1))\sqrt M,\qquad \Delta(S_M)=o(M).
+\]
+\end{theorem}
+
+The vector $(2/3,1/3)$ gives the coefficient $3/2$.
+The strict inequality $3/2>\sqrt2$ suffices. We prove Theorem~\ref{thm:interval}
+in Sections~\ref{sec:digits}--\ref{sec:lift}. Section~\ref{sec:second}
+gives a shorter route to Theorem~\ref{thm:main} using only a finite
+result of \cite{DL}. The two arguments share the following observation.
+
+\section{Adjusting the cardinality}\label{sec:thin}
+
+\begin{lemma}\label{lem:thin}
+If $A\subseteq S$ then $\Delta(A)\le\Delta(S)$. In particular, for
+$S\subseteq[\floor{N/2}]$, $s=|S|$ and $k=k_N$, one has
+\begin{equation}\label{eq:transfer}
+ f(N)\ \ge\ |S+S|-
+       \max\left\{0,\binom{s+1}{2}-\binom{k+1}{2}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an integer $u$, let $r_S(u)$ count the pairs $x\le y$ in $S$ with
+$x+y=u$. Then $\Delta(S)=\sum_u\max\{r_S(u)-1,0\}$, and each summand
+is monotone under inclusion. All sums from $S$ lie in $[N]$. If
+$s\ge k$, choose any $k$ elements of $S$ and use monotonicity.
+Otherwise add $k-s$ elements from $[N]\setminus S$. Every old sum
+still contributes to the count.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:interval}]
+Set $M=\floor{N/2}$. Since $|S_M|/\sqrt N\to3/(2\sqrt2)>1$, the first
+case of Lemma~\ref{lem:thin} applies for large $N$. Hence
+\[
+ \binom{k_N+1}{2}-o(N)\le f(N)\le\binom{k_N+1}{2}
+             =\frac N2+O(\sqrt N).
+\]
+The upper bound counts every unordered pair, including the diagonal.
+\end{proof}
+
+\section{A proof using arithmetic progressions}\label{sec:second}
+
+For an integer $x$ and $m\ge1$ write $[x]_m$ for the least nonnegative
+representative of $x$ modulo $m$. We use the following finite result.
+
+\begin{proposition}[Discovery Lab {\cite[Proposition~2.2]{DL}}]\label{prop:cyclic}
+For $0<\delta\le1/2$ there exist a positive integer $L$ and sets
+$X,Y\subseteq\cyc L$ satisfying
+\[
+  |X|\le(1+\delta)^3\sqrt{2L},\qquad |Y|\ge(1-\delta)^2L .
+\]
+Each $y\in Y$ has a representation $a+b=y$ with $a,b\in X$ distinct.
+\end{proposition}
+
+The cited proposition gives different colours to the two summands.
+Only their distinctness will be used. The key point is to keep the
+residue of a sum in the least significant place. Once a representation
+of that residue has been fixed, the two remaining indices can be read
+from an ordinary integer equation.
+
+\begin{lemma}\label{lem:lift}
+Suppose $X,Y\subseteq\cyc L$ have the representation property of
+Proposition~\ref{prop:cyclic}. Let $D=L!$, $j\ge0$ be an integer,
+$p=1+Dj$ and $P=p+DL$. There is a set $S\subseteq[LP^2]$ for which
+\[
+                  |S|=p|X|,\qquad |S+S|\ge p^2|Y| .
+\]
+\end{lemma}
+\begin{proof}
+For $0\le i<L$ put $d_i=p+Di$. The $d_i$ are pairwise coprime.
+Indeed, any prime dividing both $d_i$ and $d_{i'}$ for $i\ne i'$
+divides $D(i-i')$. Every prime divisor of $|i-i'|$ divides $D$,
+whereas $d_i\equiv1\pmod D$.
+
+Identify $X$ with its least representatives and take
+\[
+ S=\{1+i+Ld_i u:i\in X,\ 0\le u<p\}.
+\]
+The residue modulo $L$ determines $i$, and then $u$ is determined.
+Also $d_i u<P^2$, giving the claimed interval.
+For each $y\in Y$ fix an ordered choice of distinct summands $a,b$.
+Consider the $p^2$ sums
+\[
+                   2+a+b+L(d_a u+d_b v),\qquad 0\le u,v<p .
+\]
+Reduction modulo $L$ recovers $y$, hence the chosen $a,b$. Equality
+of two such sums forces $d_b\mid u-u'$ by coprimality. Since
+$|u-u'|<p\le d_b$, first $u=u'$ and then $v=v'$. This proves the bound.
+\end{proof}
+
+\begin{proof}[Second proof of Theorem~\ref{thm:main}]
+Fix $\delta$ and use Proposition~\ref{prop:cyclic}. For each large
+$N$ take the largest $j$ for which $2LP^2\le N$. The next value of $P$
+is $P+D$, so
+\[
+           2Lp^2\le N<2L\bigl(p+D(L+1)\bigr)^2.
+\]
+As $L,D$ are fixed, $2Lp^2/N\to1$. The set in
+Lemma~\ref{lem:lift} lies in $[\floor{N/2}]$ and satisfies
+\[
+ |S|^2\le(1+\delta)^6 N,\qquad
+ |S+S|\ge(1-\delta)^2 Lp^2 .
+\]
+Since $k_N^2/N\to1$, inequality~\eqref{eq:transfer} gives
+\[
+ \liminf_{N\to\infty}\frac{2f(N)}N
+   \ge (1-\delta)^2-\bigl((1+\delta)^6-1\bigr).
+\]
+Let $\delta\downarrow0$ and apply the unordered-pair upper bound.
+\end{proof}
+
+
+\section{A sparse digit set}\label{sec:digits}
+
+We turn to Theorem~\ref{thm:interval}. We shall encode an integer by a
+word of length $n$ in base $p$. For two independent words, agreement
+somewhere should be rare. For two representations of nearly the same
+sum, by contrast, agreement across the representations should be
+likely. The choice of $n$ must also keep the distribution of the sum
+close to uniform. The error estimate below makes all three requirements
+compatible.
+
+\begin{lemma}\label{lem:digits}
+There are primes $p\to\infty$ and sets $D\subseteq\cyc p$
+with $m=|D|$, $r=m^2/p\to\infty$, $r/m\to0$, such that, writing
+$R(s)=|\{(a,b)\in D^2:a+b=s\}|$, one has
+\begin{equation}\label{eq:hell}
+ \eps:=\frac1p\sum_{s\bmod p}\left(\sqrt{R(s)/r}-1\right)^2=o(1/r).
+\end{equation}
+\end{lemma}
+
+\subsection{Choosing the phases}
+Fix a prime $\ell\equiv1\pmod4$ and put $F=\mathbb Q(\zeta_\ell)$.
+Write $I=(\cyc\ell)^\times$ and let
+\[
+ T=\{(z_j)_{j\in I}: |z_j|=1,\ z_{-j}=\overline{z_j}\},\qquad
+ \Phi(z)_{i,j}=z_i z_j/z_{i+j}\quad(i,j,i+j\in I).
+\]
+For a prime ideal $\mathfrak p\nmid\ell$ let $Q=N\mathfrak p$,
+let $\chi$ be the $\ell$th power residue character of its residue
+field, extended by zero, and choose any nontrivial additive character
+$\psi$ of that field. Set
+\[
+                  g_j=Q^{-1/2}\sum_{x\in\F_Q}\chi^j(x)\psi(x).
+\]
+Since $\chi(-1)=1$, conjugation sends $g_j$ to $g_{-j}$. The usual
+Gauss sum identity gives $|g_j|=1$. Indeed, substituting $x=ty$ in
+the squared modulus of the unnormalized sum gives an inner sum over
+$y\ne0$ equal to $Q-1$ for $t=1$ and $-1$ otherwise.
+Grouping the product of two Gauss sums according to the sum of their
+arguments gives
+\begin{equation}\label{eq:jacobi}
+ \Phi(g)_{i,j}=Q^{-1/2}\sum_{x\in\F_Q}\chi^i(x)\chi^j(1-x)
+             =-Q^{-1/2}J_{(i,j)}(\mathfrak p).
+\end{equation}
+The zero fibre vanishes because $i+j\ne0$. The sign follows the convention of
+\cite[\S2.2]{FGL}, after the substitution $x\mapsto-x$.
+
+\begin{lemma}\label{lem:phase}
+For fixed $\ell$, the points $\Phi(g)$ belonging to prime ideals of
+residue degree one are dense in $\Phi(T)$. Every nonempty relatively
+open subset is visited for arbitrarily large norms.
+\end{lemma}
+\begin{proof}
+We use the numbering of the preprint in \cite{FGL}. By \S2.2,
+formulas (5)--(6) there, each $J_{(i,j)}$ is an algebraic Hecke
+character of weight one. Indeed $(i,j)=(ka,a)$ with $k\ne0,-1$.
+After division by the square root of the norm its infinity type
+is purely angular.
+
+For $k=1$, Lemma~2.7 of \cite{FGL} gives $n_1=1$, and the
+degeneracy criterion in Theorem~4.10 fails since the order of $1$ is
+one. Theorem~3.14 and its proof therefore give joint Haar
+equidistribution of $J_{(j,j)}(\mathfrak p)/\sqrt Q$, with one $j$
+chosen from each pair $\{j,-j\}$. In particular, every nonconstant
+character of this diagonal torus gives a Hecke character with nonzero
+angular type. Otherwise it would factor through a finite ray class
+group, contradicting equidistribution upon raising it to its order.
+
+To pass to all pairs, consider the diagonal map
+$z\mapsto (z_j^2/z_{2j})_j$ on $T$. In the coordinates just chosen
+its exponent matrix is $2I_0-U$, with $I_0$ the identity matrix and
+$U$ a signed permutation matrix. Its determinant is nonzero because
+every eigenvalue of $U$ has modulus one. Thus its pullback on the
+character lattice has finite index. If a Laurent monomial in the
+coordinates of $\Phi$ is nonconstant on $T$, a positive power of it
+is a nontrivial monomial in the diagonal coordinates. Evaluating at
+$g$ and squaring removes all signs in \eqref{eq:jacobi}. The resulting
+identity on prime ideals extends by multiplicativity to ideals prime
+to $\ell$. Consequently the original normalized Jacobi monomial also
+has nonzero angular type.
+
+Such a character cannot be a purely imaginary power of the norm.
+The Hecke equidistribution criterion used in Theorems~3.12 and~3.14
+of \cite{FGL} now gives mean zero on prime ideals for each of these
+monomials. A monomial constant on $\Phi(T)$ equals one there.
+By the character criterion this proves equidistribution on $\Phi(T)$.
+There are $O_\ell(\sqrt x)$ prime ideals of norm at most $x$ with
+residue degree greater than one. The prime ideal theorem makes
+their proportion negligible. The result follows since Haar measure
+has full support.
+\end{proof}
+
+\subsection{From phases to a digit distribution}
+\begin{proof}[Proof of Lemma~\ref{lem:digits}]
+The kernel of $\Phi$ consists of $z_j=\omega^j$ with $\omega^\ell=1$.
+Indeed, the relations $z_i z_j=z_{i+j}$ extend to zero indices and
+opposite indices on setting $z_0=1$. By compactness, closeness of
+$\Phi(g)$ to $\Phi(z)$ implies closeness of $g$ to the finite coset
+$z\ker\Phi$. For each $\ell$ take $z_j=(\frac{j}{\ell})$, the Legendre
+symbol. The condition on $\ell$ ensures that $z\in T$.
+Lemma~\ref{lem:phase} gives a degree-one prime of norm $p>\ell^{10}$
+and an $\ell$th root $\omega$ for which
+\[
+                    \max_{j\in I}|g_j-\omega^j z_j|<\ell^{-3}.
+\]
+Let $\ell$ increase through primes congruent to $1$ modulo $4$.
+
+Take $D=\ker\chi\subseteq\F_p^\times$. Then $D=-D$,
+$m=(p-1)/\ell$, $r\to\infty$ and $r/m\to0$.
+For the unnormalized Fourier transform with kernel $\psi(ax)$,
+character orthogonality gives at $a\ne0$
+\[
+       \widehat{\ind_D}(a)
+       =\frac1\ell\left(-1+\sqrt p
+                  \sum_{j\in I}g_j\chi(a)^{-j}\right).
+\]
+The sum $\sum_{j\in I} z_j\xi^j$ vanishes for $\xi=1$ and has
+modulus $\sqrt\ell$ at the other $\ell$th roots, by the same Gauss
+sum identity. The error in replacing $g_j$ inside the sum is at most
+$\ell^{-2}$. Thus $|\widehat{\ind_D}(a)|/\sqrt m$ is $1+o(1)$ uniformly
+except on the fraction $1/\ell$ of nonzero frequencies with
+$\chi(a)=\omega$, where it is $o(1)$.
+
+The Fourier coefficients are real by symmetry. Parseval therefore gives
+\begin{equation}\label{eq:parseval}
+ \sum_s\abs{R(s)-r-m(\ind_{\{0\}}(s)-1/p)}^2
+      =\frac1p\sum_{a\ne0}\abs{\widehat{\ind_D}(a)^2-m}^2=o(m^2).
+\end{equation}
+In particular $\sum_{s\ne0}|R(s)-r|^2=o(m^2)$, since the squared
+correction there sums to at most $m^2/p$. Using
+$(\sqrt u-1)^2\le(u-1)^2$ for $u\ge0$, these residues contribute
+$o(m^2/(pr^2))=o(1/r)$ to \eqref{eq:hell}. The exceptional value
+$R(0)=m$ contributes at most $m/(pr)=1/m=o(1/r)$.
+\end{proof}
+
+
+\section{Representations of nearby sums}\label{sec:words}
+
+Use the notation of Lemma~\ref{lem:digits}, identifying digits with
+their representatives in $[0,p)$. Choose integers $n$ so that
+\begin{equation}\label{eq:n}
+ n/r\longrightarrow\infty,\qquad n/m\longrightarrow0,\qquad
+ n\eps\longrightarrow0 .
+\end{equation}
+For instance, take the integer part of $r/\sqrt{r/m+r\eps}$.
+Put $P=p^n$ and let $\W\subseteq[0,P)$ consist of the words whose
+$n$ base-$p$ digits belong to $D$, allowing leading zeroes. Two
+independent uniform words agree in some position with probability
+at most $n/m=o(1)$.
+
+\subsection{Comparing two laws}
+Let $x,y$ be independent uniform words and let $\mu_t$ be the probability
+that $[x+y]_P=t$. Write $Q_t$ for the conditional law of $(x,y)$ at this
+residue, chosen arbitrarily if $\mu_t=0$.
+
+We also define an auxiliary process. Read the positions upwards, starting
+with carry zero. Choose the target digit $v$ uniformly in $[0,p)$,
+independently of all previous choices. Given the incoming carry $c$,
+choose an ordered pair of digits uniformly among the $R([v-c]_p)$ pairs
+with sum $v-c$ modulo $p$. Use the ordinary outgoing carry for that
+pair, including $c$ in the addition. If this fibre is empty, set a
+failure flag and continue with arbitrary digits and carry zero. Keep
+the flag in the history. Write $Q_t^*$ for the conditional law of the
+auxiliary pair given the whole target $t$.
+
+\begin{lemma}\label{lem:tv}
+The probability that the auxiliary process ever sets its flag is $o(1)$.
+Moreover,
+\begin{equation}\label{eq:tv}
+ \sum_t|\mu_t-P^{-1}|=o(1),\qquad
+ \frac1P\sum_t\|Q_t-Q_t^*\|_{\TV}=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a common history the true target distribution is
+$R([v-c]_p)/m^2$. Given a possible target, the two processes use
+the same conditional distribution. The sum of the square roots of
+the products of corresponding one-step probabilities is therefore
+\[
+        \sum_{v=0}^{p-1}\sqrt{\frac{R([v-c]_p)}{pm^2}}
+                   =1-\eps/2
+\]
+for either carry. Histories with a flag have true probability zero.
+Summing successively over the last step gives affinity
+$(1-\eps/2)^n$ for the full histories. For probability vectors $u,v$,
+Cauchy--Schwarz applied to
+$|u_i-v_i|=|\sqrt{u_i}-\sqrt{v_i}|(\sqrt{u_i}+\sqrt{v_i})$
+bounds their total variation by
+$\sqrt{2(1-\sum_i\sqrt{u_i v_i})}$. Thus the two path laws are
+within $o(1)$ by \eqref{eq:n}. This proves the flag estimate and,
+by projection, the first assertion of \eqref{eq:tv}.
+Replacing the true target marginal by the uniform distribution while
+keeping $Q_t$ costs another $o(1)$ in total variation. Comparing these
+joint laws with equal marginals proves the second assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:cross}
+Fix an integer $e$. Choose $t$ uniformly modulo $P$, then independently
+choose $(x,y)$ from $Q_t$ and $(x',y')$ from $Q_{[t+e]_P}$.
+With probability $1-o(1)$ each of
+\begin{equation}\label{eq:cross}
+               (x,x'),\quad(x,y'),\quad(y,x'),\quad(y,y')
+\end{equation}
+agrees in some digit. The position may depend on the comparison.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:tv} we can work with the auxiliary laws at total cost
+$o(1)$, including both flag probabilities. Except with probability at
+most $|e|/p$ the shift affects only the units digit. Conditioning on a
+units digit for which this holds leaves all higher common target digits
+independent and uniform. Conditional on these targets the paths use
+independent random choices. We can expose the paths together from the
+bottom up, revealing each common target only when needed.
+
+We first show that an incoming carry can be cleared in both paths with
+probability bounded below uniformly in the past. Set $\eta=1/100$.
+A uniform digit $a\in D$ has $a/p$ converging weakly to uniform measure
+on the circle. Indeed, \eqref{eq:hell} implies that $[a+b]_p$ for two
+independent digits is within $o(1)$ of uniform in total variation.
+At each fixed nonzero frequency the Fourier coefficient of the
+rescaled digit law has square tending to zero. Trigonometric
+approximation gives the claimed convergence.
+
+Require the common target to be at least $(1-\eta)p$. In an ordinary
+single step, a carry out on this event forces both inputs to be at
+least $(1-2\eta)p$ for large $p$, whatever the incoming carry. The
+probability is at most $4\eta^2+o(1)$. The one-step comparison in
+Lemma~\ref{lem:tv} gives the same bound for either auxiliary path.
+By the union bound, with probability at least
+$\eta-8\eta^2-o(1)\ge\eta/2$ both outgoing carries vanish or a flag
+has occurred.
+
+Now use the next common target. If the two carries are zero, the paths
+sample the same fibre independently. At least half the targets have
+$R(v)\le2r$, since the mean of $R$ is $r$. An empty fibre sets the
+flag. On a nonempty fibre either coordinate is uniform on the same
+set of $R(v)$ digits, since one input determines the other and the
+fibre is symmetric. Thus for any one comparison in \eqref{eq:cross}
+the probability of agreement or a flag in a fresh two-position block
+is at least $\eta/(8r)$, conditional on any earlier unflagged history.
+The probability of neither throughout is bounded by
+\[
+             (1-\eta/(8r))^{\floor{(n-1)/2}}=o(1).
+\]
+Take a union bound over the four comparisons and remove the flag
+events.
+\end{proof}
+
+Put $U=\{t:\mu_t\le2/P\}$. From \eqref{eq:tv},
+$|U^c|=o(P)$ and $\sum_{t\notin U}\mu_t=o(1)$. For four independent
+uniform words the probability that their two sum residues lie in $U$,
+differ by $e$ modulo $P$, and fail any comparison of
+Lemma~\ref{lem:cross} is $o(1/P)$. Indeed, the joint weight of residues
+$t,[t+e]_P$ in $U$ is at most $4/P^2$. Summing the conditional
+failure probabilities gives $o(P)$ by that lemma.
+
+\section{Induced matchings for ordinary sums}\label{sec:matching}
+
+In a graph $G$ a matching is \emph{induced} if the subgraph on its
+endpoints consists exactly of the matching edges. We group integer
+sums into consecutive blocks. Keeping the whole block induced will
+allow us to identify a block before resolving a carry.
+
+\begin{proposition}\label{prop:graph}
+There are sequences of integers $M,k,h,L$ with $k,L\to\infty$, sets
+$I\subseteq[0,M)$ of size $k$, and simple graphs $G$ on $I$ such that
+\begin{equation}\label{eq:capacity}
+       \binom{k}{2}-|E(G)|=o(k^2),\qquad
+       \frac{k^2}{Mh}\longrightarrow\frac94 .
+\end{equation}
+At most $h$ edges have any given ordinary sum of their endpoints.
+For every integer $j$ the edges with sums in $[jL,(j+1)L)$ form an
+induced matching. No retained sum is the first or last integer of a
+block.
+\end{proposition}
+\begin{proof}
+Initially fix positive integers $K,L$, with $L\ge3$. Take $M=2P$,
+$k_0=\floor{K\sqrt P}$, and sample $k_0$ independent labelled vertices
+\[
+ u=dP+x,\qquad \PP(d=0)=2/3,\quad \PP(d=1)=1/3,
+\]
+where $x$ is uniform on $\W$ independently of $d$. The ordinary sum
+of the two upper digits has masses $4/9,4/9,1/9$. Write
+$\lambda=4/9$. If $\pi_s$ is the ordinary sum law for two vertices,
+conditioning on the words fixes the carry into the upper digit and gives
+\begin{equation}\label{eq:mass}
+                       \pi_s\le\lambda\mu_{[s]_P}.
+\end{equation}
+Start with the complete graph on the labels. We bound all deletion
+costs in the original sample.
+
+\smallskip\noindent\emph{Separation.}
+The largest vertex mass is at most $m^{-n}$. The expected number of
+pairs at distance at most $L$ is at most $k_0^2(2L+1)m^{-n}=o(k_0)$,
+since $m^n/\sqrt P=r^{n/2}\to\infty$. Remove the vertices of every
+such pair and their incident edges. No two remaining vertices coincide.
+Edges sharing a vertex now have sums more than $L$ apart.
+
+\smallskip\noindent\emph{Inducedness.}
+Delete edges with sum residue outside $U$ or whose words agree in any
+position. These deletions cost $o(k_0^2)$ in expectation. For every
+two disjoint edges with residues in $U$ and sums differing by less
+than $L$, delete both edges if any comparison in \eqref{eq:cross}
+fails. Summing the estimate following Lemma~\ref{lem:cross} over
+$|e|<L$ gives expected cost $o(k_0^4/P)=o(k_0^2)$ for fixed $K,L$.
+For any two surviving edges of one block, all four cross edges have
+therefore been deleted by digit agreement. Together with separation
+this proves inducedness.
+
+\smallskip\noindent\emph{Block boundaries.}
+In $[0,4P)$ there are $O(P/L+1)$ boundary sums. By \eqref{eq:mass}
+and \eqref{eq:tv}, their combined mass is $O(1/L)+o(1)$, since each
+residue has at most four representatives. Delete these edges.
+
+\smallskip\noindent\emph{Multiplicity.}
+Set $h=\ceil{K^2\lambda/2}$. Let $X_s$ count all original pairs of
+distinct labels with sum $s$, and put $\nu_s=\E X_s$. Then
+$\nu_s\le\binom{k_0}{2}\lambda\mu_{[s]_P}$. Replacing $\mu$ by the
+uniform law would make this upper bound at most $h$, so
+$\sum_s(\nu_s-h)_+=o(k_0^2)$ by \eqref{eq:tv}, where $v_+=\max(v,0)$.
+Furthermore
+\[
+            \sum_s\Var X_s\le\binom{k_0}{2}+O(k_0^3m^{-n}).
+\]
+Indeed, disjoint pairs are independent. For pairs sharing a label, the
+sum of their joint probabilities over $s$ is the probability that the
+other two vertices coincide, at most $m^{-n}$. By Cauchy--Schwarz,
+\[
+       \sum_s\E|X_s-\nu_s|
+       \le\left(4P\sum_s\Var X_s\right)^{1/2}
+       =O(k_0^2/K)+o(k_0^2).
+\]
+Delete any excess above $h$ at each sum. The expected cost is at most
+$\sum_s\E(X_s-h)_+$, bounded by the two estimates just obtained.
+
+The expected fraction of vertices removed plus the number of deleted
+edges divided by $k_0^2$ is $O(K^{-1}+L^{-1})+o(1)$, with the last
+term taken at fixed $K,L$. Choose realizations no worse than this
+mean. Let $K,L\to\infty$ along the integers, taking $P$ sufficiently
+large at each stage. The remaining number $k$ is asymptotic to
+$K\sqrt P$, so $k^2/(Mh)\to1/\lambda=9/4$. Further deletions preserve
+the induced matching property for the surviving edges of each block.
+\end{proof}
+
+
+\section{An integer construction from the matchings}\label{sec:lift}
+
+Fix one graph from Proposition~\ref{prop:graph}, with at least one edge.
+The parameters $M,k,h,L$ remain fixed until the final passage to the
+limit. We shall replace each vertex by the same number of integers.
+Almost every unordered pair of these integers will be recoverable from
+its sum. We use a separate coordinate for each nonempty block of edge
+sums. 
+
+\subsection{Parameters and coefficients}
+Let $\mathcal B$ index the blocks containing edges. A vertex is active
+in block $s$ if it is an endpoint of an edge of that block. Give each
+edge an orientation, and for each \emph{exact} sum $d$ give its edges
+different ranks $j=0,\ldots,h_d-1$, where $h_d\le h$. The matching
+property gives an active vertex a unique role in its block.
+
+Let $b$ tend to infinity. For each $s\in\mathcal B$ choose a different
+prime $q_s>hb$ with $q_s/(hb)\to1$. This is possible by the prime number
+theorem because the graph is fixed. Write $q=\max_s q_s$ and take $b$
+large enough that $q_s>2k+2$ for every $s$. Set
+\[
+      K_s=(q_s-1)!,\qquad t_s=q_s T_s,
+\]
+where the $T_s$ are distinct primes larger than $q$, to be chosen
+sufficiently large after $b$ is fixed. In particular $(K_s,t_s)=1$.
+
+A vertex $i\in I$ carries a digit $\rho\in[0,b)$. At coordinate $s$
+define an integer coefficient $A_{i,s}$, an offset $F_{i,s}$ and a
+bit $e_{i,s}$ by the following table. For the inactive vertices the
+values $\nu_{i,s}\in[k]$ are distinct at that coordinate.
+\[
+\begin{array}{lccc}
+\hline
+\text{role of }i\text{ in block }s & A_{i,s}&F_{i,s}(\rho)& e_{i,s}\\
+\hline
+\text{first endpoint of rank }j &q_s&bj+\rho&1\\
+\text{second endpoint}&0&0&0\\
+\text{inactive}&\nu_{i,s}&0&0\\
+\hline
+\end{array}
+\]
+Adjoin one auxiliary coordinate $*$ at which all vertices are inactive.
+Set $K_*=k!$ and let $t_*$ be an arbitrarily large integer congruent to
+one modulo $K_*\prod_{s\in\mathcal B} t_s$. The moduli $t_u$ for
+$u\in\mathcal B\cup\{*\}$ are pairwise coprime. Define
+\[
+               a_{i,u}=A_{i,u}K_u^{-1}\pmod {t_u}.
+\]
+Every auxiliary coefficient $a_{i,*}$ is a unit. If $(i,l)$ is an
+oriented edge in block $s$, the endpoints cannot both be active in
+any other block. Otherwise inducedness there would place their edge
+in that block as well. Thus for $u\ne s$ the difference
+$A_{i,u}-A_{l,u}$ is nonzero and divides $K_u$. For a nonauxiliary
+coordinate its absolute value is at most $q_u-1$, since at least one
+endpoint is inactive. Consequently
+\begin{equation}\label{eq:inverse}
+       (a_{i,u}-a_{l,u})^{-1}\equiv
+                \frac{K_u}{A_{i,u}-A_{l,u}}\pmod {t_u}\qquad(u\ne s).
+\end{equation}
+The integer on the right has absolute value at most $K_u$.
+
+\subsection{The integers}
+For each $i,\rho$ take all digit vectors $x=(x_u)_u$ with
+$0\le x_u<t_u$. Products and sums over $u$ include the auxiliary
+coordinate. Write $\{\cdot\}$ for fractional part and set
+\begin{align}
+ w_{i,u}&=x_u+t_u[a_{i,u}x_u+F_{i,u}(\rho)]_{t_u},
+ &H_0&=\prod_u t_u^2,\nonumber\\
+ Y_i&=H_0\left\{\sum_u w_{i,u}/t_u^2\right\},
+ &Z_i&=\left[\sum_u e_{i,u}\floor{q x_u/t_u}\right]_q,\label{eq:code}\\
+ U_i&=H(bi+\rho)+H_0Z_i+Y_i,
+ &H&=qH_0.\nonumber
+\end{align}
+We suppress $\rho,x$ in this notation. The integer $Y_i$ lies in
+$[0,H_0)$, and its reduction modulo $t_u^2$ equals $w_{i,u}$ times
+the unit $H_0/t_u^2$. Thus the ordinary integer $U_i$ determines
+$i,\rho$, then $Y_i$, and then all $x_u$. The set $\mathcal A$ of
+integers in \eqref{eq:code} lies in $[0,W)$, with
+\begin{equation}\label{eq:size}
+ W=MbH,\qquad |\mathcal A|=kb\prod_u t_u,\qquad
+ \frac{|\mathcal A|^2}{W}=\frac{k^2 b}{Mq}
+                    \longrightarrow\frac{k^2}{Mh}.
+\end{equation}
+
+\subsection{Discarding boundary pairs}
+A source is an unordered pair of elements of $\mathcal A$, with
+repetition allowed. Retain only sources whose vertices form an edge.
+Since every vertex has equally many elements, the fraction lost is
+\[
+ O\left(\frac1k+\frac{\binom{k}{2}-|E(G)|}{k^2}\right).
+\]
+For a fixed oriented edge $(i,l)$ in block $s$, denote its input
+digits by $(\rho,x)$ and $(\sigma,y)$ in that order. On the associated
+sources these variables are independent and uniform in their respective
+ranges. We impose the following conditions.
+\begin{enumerate}
+\item Both $\rho$ and $\sigma$ lie in $[10,b-11]$. Both $x_s$ and
+$y_s$ are at distance at least $4T_s$ from $0,t_s$.
+\item At each $u\ne s$ put $C_u=10K_u$. Both $x_u,y_u$ have distance
+greater than $2C_u$ from every point $jt_u/q$ for $0\le j\le q$.
+\item The integer $Z_i$ has distance greater than $4$ from $0,q$, and
+$|Z_i+Z_l-q|>4$.
+\item With $\tau=\min_{u\in\mathcal B} t_u$, both $Y_i/H_0$ and
+$Y_l/H_0$ have distance greater than $4/\tau$ from $0,1$.
+\end{enumerate}
+
+The first two exclusions together cost a fraction
+\[
+ O\left(b^{-1}+q_s^{-1}+
+                 \sum_{u\ne s}\frac{q(C_u+1)}{t_u}\right).
+\]
+For the third, condition on everything except $x_s$. Only the first
+endpoint contributes a variable term at $s$ to its checksum. Each
+possible residue of $Z_i$ has conditional probability at most
+$1/q+1/t_s$, so the cost is $O(1/q+1/t_s)$.
+For the fourth, condition on all coordinates except the relevant
+auxiliary digit. As it varies, the high digit of $w_{i,*}$ runs
+through $[0,t_*)$ exactly once. Hence $w_{i,*}/t_*^2$ visits each
+interval of the partition of $[0,1)$ into $t_*$ equal parts once.
+A translated circular interval of length $\alpha$ has probability
+at most $\alpha+2/t_*$. The same holds at $l$, so the fourth cost is
+$O(1/\tau+1/t_*)$. These bounds are taken on the original distribution.
+Their sum tends to zero by taking $b$ large, then all $T_u$ sufficiently
+large, and finally $t_*$ sufficiently large.
+
+\subsection{Reading the edge}
+\begin{lemma}\label{lem:edge}
+The sum of a retained source determines its oriented edge.
+\end{lemma}
+\begin{proof}
+Let $U=U_i+U_l$ and put
+\[
+ \gamma=\floor{(Y_i+Y_l)/H_0},\qquad
+ c=\floor{(Z_i+Z_l+\gamma)/q},\qquad
+ B=\floor{U/H}=b(i+l)+\rho+\sigma+c.
+\]
+Both carries are bits. Thus $i+l$ is one of $\floor{B/b}$ and
+$\floor{B/b}-1$. If these are in different blocks, neither can be
+a retained sum because both are block boundaries. The block $s$
+of the edge is therefore determined.
+
+At every $u$, the value of $U$ modulo $t_u^2$ determines
+$w_{i,u}+w_{l,u}$ modulo $t_u^2$ by division by $H_0/t_u^2$.
+Its two digits are
+\begin{align}
+ X_u&=[x_u+y_u]_{t_u},\qquad c_u=\floor{(x_u+y_u)/t_u},\nonumber\\
+ V_u&=[a_{i,u}x_u+a_{l,u}y_u+
+          F_{i,u}(\rho)+F_{l,u}(\sigma)+c_u]_{t_u}.
+ \label{eq:slot}
+\end{align}
+Here $c_u$ is an internal carry, not part of the observed data.
+At $s$ both slopes vanish modulo $q_s$. Hence
+$[V_s]_{q_s}=bj+\rho+c_s$ as an ordinary integer, since
+$\rho+c_s<b$ and $hb<q_s$. Division by $b$ gives the rank $j$
+and the remainder $\rho+c_s$. Subtract this remainder from $B$.
+The result is $b(i+l)+\sigma+c-c_s$, whose quotient by $b$ is
+$i+l$ because $\sigma$ is interior. The exact sum and rank determine
+the edge, including its orientation.
+\end{proof}
+
+\subsection{Reading the digits}
+\begin{lemma}\label{lem:decode}
+Distinct retained sources have distinct sums.
+\end{lemma}
+\begin{proof}
+Suppose two retained sources give $U$. They have the same edge by
+Lemma~\ref{lem:edge}. Denote the second source by bars, keeping the
+same orientation. The known quantities $\rho+c_s$ and $B$ give
+\begin{equation}\label{eq:small}
+          |\bar\rho-\rho|\le1,\qquad|\bar\sigma-\sigma|\le2 .
+\end{equation}
+
+\smallskip\noindent\emph{Other coordinates.}
+For $u\ne s$ subtract $a_{l,u}X_u$ from $V_u$ modulo $t_u$.
+The unknown terms are $(a_{i,u}-a_{l,u})x_u$, the offsets and $c_u$.
+By \eqref{eq:small} and \eqref{eq:inverse}, the change of $x_u$
+has a representative of absolute value at most $4K_u$ modulo $t_u$.
+The same is true of $y_u$ because $X_u$ is fixed. The second boundary
+condition makes these ordinary changes of at most $C_u$, leaving all
+corresponding checksum floors unchanged. Also $\bar c_u=c_u$, since
+the change in $x_u+y_u$ is a multiple of $t_u$ of magnitude at most
+$2C_u<t_u$. Once $\rho,\sigma$ are known, \eqref{eq:inverse} and
+\eqref{eq:slot} determine both digits exactly.
+
+\smallskip\noindent\emph{The coordinate of the edge.}
+At $s$, equality of the rank and of $\rho+c_s$ implies
+$q_s K_s^{-1}(\bar x_s-x_s)\equiv0\pmod{t_s}$. Thus
+$\bar x_s\equiv x_s\pmod{T_s}$. The sum $U$ determines
+$[Z_i+Z_l+\gamma]_q$. Since $e_{l,s}=0$, the preceding paragraph
+gives $\bar Z_l=Z_l$. It follows that the two floors
+$\floor{q x_s/t_s}$ and $\floor{q\bar x_s/t_s}$ differ by at most
+one cyclically modulo $q$.
+
+For a fixed residue modulo $T_s$, the $q_s$ possible digits occur
+at spacing $T_s$. Their real values after multiplication by $q/t_s$
+increase by $q/q_s\ge1$, also across the last gap on adding $q$.
+Their floors therefore have positive integer gaps in cyclic order.
+Cyclic distance at most one between the floors forces the digits
+to coincide or be neighbours. The first boundary condition gives
+$|\bar x_s-x_s|\le T_s$ in ordinary representatives. Since $X_s$ is
+fixed and $y_s$ is also interior, $\bar y_s-y_s=-(\bar x_s-x_s)$.
+Thus $\bar c_s=c_s$, and $\bar\rho=\rho$.
+
+The third boundary condition gives $|\bar Z_i-Z_i|\le1$ in ordinary
+representatives and prevents $Z_i+Z_l+\gamma$ and its barred value
+from straddling $q$. Consequently $\bar c=c$. Reading $B$ now gives
+$\bar\sigma=\sigma$, and all coordinates other than $s$ agree.
+
+\smallskip\noindent\emph{The last carry.}
+The high digits of $w_{i,s}$ and $w_{l,s}$ are unchanged. Indeed,
+the first slope annihilates multiples of $T_s$ and the second slope
+is zero. The changes in the lower digits are opposite and at most
+$T_s$ in magnitude. In the fractional parts of \eqref{eq:code} these
+changes contribute opposite increments of size at most
+$T_s/t_s^2\le1/\tau$. The fourth boundary condition prevents either
+fractional part from crossing an integer. Hence $Y_i+Y_l$ is unchanged
+and $\bar\gamma=\gamma$. The two checksum floors at $s$ now agree
+modulo $q$. Their strict cyclic increase on the given residue class
+forces $\bar x_s=x_s$, and finally $\bar y_s=y_s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+By Lemma~\ref{lem:decode} the deficit of $\mathcal A$ is at most the
+number of discarded sources. Along the graphs of
+Proposition~\ref{prop:graph} the fraction discarded for missing edges or repeated vertices
+tends to zero. At stage $a$ choose $b$ and then the $T_s$ so that the
+error in \eqref{eq:size} and the remaining losses are each at most
+$1/a$ for every sufficiently large allowed $t_*$. We then have
+$|\mathcal A|^2/W\to9/4$ and $\Delta(\mathcal A)=o(W)$.
+
+To check the quantifier on the interval length, at a fixed stage
+$W=Ct_*^2$ with $C$ fixed, and $t_*$ runs through an infinite
+arithmetic progression. Ratios of successive widths tend to one.
+Choose increasing thresholds $M_a\to\infty$ so that for every
+$M'\ge M_a$ an allowed width at stage $a$ satisfies
+$(1-1/a)M'\le W\le M'$ and all its error bounds hold. For
+$M_a\le M'<M_{a+1}$ use this stage and translate $\mathcal A$ by one.
+The set lies in $[M']$, translation preserves its deficit, and
+$W/M'\to1$. This proves both assertions.
+\end{proof}
+
+\section*{Acknowledgment}
+OpenAI's Codex and ChatGPT assisted with the development of the
+arguments, the literature search, the mathematical checks, and the
+preparation of the manuscript.
+
+\begin{thebibliography}{FGL}
+\setlength{\itemsep}{3pt}
+\bibitem[B]{Bloom}
+T.~F. Bloom, \emph{Erd\H os Problem 819}, Erd\H os Problems,
+\href{https://www.erdosproblems.com/819}{\texttt{erdosproblems.com/819}}.
+
+\bibitem[D]{Davis}
+C.~Davis, \emph{Sharp asymptotics for the Erd\H os--Freud sumset
+problems}, \href{https://github.com/1337isnot1337/solved-conjectures/tree/a86ffb2afdd3490c3ea73829e9b96f75854173a8/research/erdos-819-quasi-sidon/sharp}{preprint}, 11 Dec.~2026.
+
+\bibitem[DL]{DL}
+Discovery Lab, \emph{An asymptotic solution to Erd\H os Problem 819},
+\href{https://github.com/yukari-C-byte/erdos-problem-819/releases/tag/v1.1.0}{research manuscript, version 1.1.0}, \mbox{12 December 2026}.
+
+\bibitem[E]{E}
+P.~Erd\H os, \emph{Problems and results in combinatorial analysis and
+combinatorial number theory}, in Graph Theory, Combinatorics, and
+Applications (Kalamazoo, MI, 1988), vol.~1, Wiley, New York, 1991,
+397--406.
+
+\bibitem[EF]{EF}
+P.~Erd\H os and R.~Freud, \emph{On sums of a Sidon-sequence},
+\href{https://doi.org/10.1016/0022-314X(91)90083-N}{J. Number Theory
+\textbf{38} (1991), 196--205}.
+
+\bibitem[FGL]{FGL}
+F.~Fit\'e, J.~Gonz\'alez, and J.-C.~Lario, \emph{Frobenius distribution
+for quotients of Fermat curves of prime exponent},
+\href{https://doi.org/10.4153/CJM-2015-028-x}{Canad. J. Math.
+\textbf{68} (2016), 361--394}. Preprint
+\href{https://arxiv.org/abs/1403.0807v2}{arXiv:1403.0807v2}.
+\end{thebibliography}
+\end{document}
+
